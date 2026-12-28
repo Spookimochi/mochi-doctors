@@ -147,7 +147,7 @@ textarea.ln:not(#x){border:0;border-radius:0;padding:0 2px;min-height:60px;resiz
 .dbtn{font-weight:500;box-shadow:none}.dbtn svg{width:27px;height:27px}.dbtn.good.sel{background:#dccfff;border-color:#9b7ee8;color:#3b2a66;font-weight:700}.dbtn.bad.sel{background:#ffb9ae;border-color:#e4596a;color:#7a1428;font-weight:700}.dbtn.bad.sel svg{animation:grr 2.4s ease-in-out infinite}.calm .dbtn.bad.sel svg{animation:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;pointer-events:none;z-index:99}#fx span{position:absolute;will-change:transform}#fx svg{width:100%;height:100%;overflow:visible}.dk #fx svg{filter:drop-shadow(0 0 1px #fff)}
 /* the pictures have dark lines: on dark pages they get a thin light outline, never a tile */
-.dk :is(.specs svg,.pick svg:not(:last-child),.grp>summary>svg:not(.st),.sic,.dbtn svg){filter:drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff)}
+.dk :is(.specs svg,.pick svg:not(:last-child),.grp>summary>svg:not(.st),.sic,.dbtn svg,.doses h3 svg,.whn svg){filter:drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff)}
 /* black and white: neutral greys, and an outline where the accent would melt into the page */
 .bw{--ink:#29292e;--mut:#63636c;--line:#d6d6dc;--bg:#f7f7f9;--card:#fff;--soft:#f1f1f4;--deep:#3b3b43;--g1:#0000000d;--g2:#0000000a;--g3:#00000008}
 .bw.dk{--ink:#f4f4f6;--mut:#b4b4bd;--line:#3d3d45;--bg:#18181b;--card:#232327;--soft:#2e2e34;--deep:#ededf1;--g1:#ffffff12;--g2:#ffffff0d;--g3:#ffffff0a}.black.dk{--bg:#000;--card:#131315;--soft:#222226}
@@ -280,11 +280,11 @@ own:`<path d="M3 21C3 12 9 5 16 5s13 7 13 16c0 6-4 8.500-9 8.500h-8C7 29.500 3 2
 });
 /* the times of the day */
 Object.assign(P,{
-tm:`<g stroke="#ef9a3c"><path d="M16 1.800v2.400M5.800 5.600l1.700 1.800M26.200 5.600l-1.700 1.800" stroke-width="2.300"/><circle cx="16" cy="16" r="9.800" fill="#ffd970"/></g>${fc(16,14.6,1.25)}<path d="M6 30c-5 0-5-6.500 0-6.500.8-3.200 5-3.200 6.300-.6 1.500-2.600 6-2.600 7.400 0 1.500-2.600 5.600-2.400 6.300.6 5 0 5 6.500 0 6.500z" fill="#fff" stroke="#f5a3c3"/>`,
-tn:`<g fill="#ffb95c" stroke="none">${[...Array(8)].map((_,i)=>`<circle cx="${(16+12*Math.cos(i*Math.PI/4)).toFixed(1)}" cy="${(16+12*Math.sin(i*Math.PI/4)).toFixed(1)}" r="3.200"/>`).join("")}</g><circle cx="16" cy="16" r="10.500" fill="#ffe67d" stroke="#f2a93b"/>${fc(16,15,1.4)}`,
-ta:`<g stroke="#ee8a4a"><path d="M21.500 1.600v2M30.400 10.500h-2M28 4l-1.500 1.500" stroke-width="2.300"/><circle cx="20.500" cy="11.500" r="6.800" fill="#ffb87a"/></g><path d="M8.500 29.500c-8.500 0-8-10.500-.5-10.500 1-8.500 14-9 15.500-.5 8 0 8 11 .5 11z" fill="#fff2f7" stroke="#f093b8"/>${fc(16,22,1.3)}`,
-te:`<path d="M20.500 3.500A13.300 13.300 0 1 0 28.800 20.500 10 10 0 0 1 20.500 3.500z" fill="#d9caff" stroke="#9479e0"/>${fc(12.6,18.4,1.12)}<path d="M26 5.500l1.200 2.500 2.700.4-2 1.900.5 2.700-2.400-1.300-2.400 1.300.5-2.700-2-1.900 2.700-.4z" fill="#ffe58a" stroke="#f2b84b" stroke-width="1.300"/>`,
-tz:`<path d="M16 11.500c8 0 12.500 5 12.500 10.500 0 5.500-4.500 7.500-12.500 7.500S3.500 27.500 3.500 22c0-5.500 4.500-10.500 12.500-10.500z" fill="#fff" stroke="#8f8be0"/><path d="M6.500 16C7.500 7.500 13.500 3 19.500 3.500c4.500.4 7.500 3.500 8 8-2-2-3.700-2.500-5-2.200 1.800 1.800 2.700 4 3 6.700-5.500-3-13.500-3-19 0z" fill="#b5c1ff" stroke="#7f83dd"/><circle cx="27.500" cy="12.500" r="2.500" fill="#ffe58a" stroke="#f2b84b" stroke-width="1.400"/>${fc(16,21.3,1.3,"z")}`});
+tm:`<path d="M16 3.500v4M5.500 8.500l2.600 2.600M26.500 8.500l-2.600 2.600" stroke="#f0a03c"/><path d="M6.500 23a9.500 9.500 0 0119 0z" fill="#ffcf70"/>${fc(16,18.2,.9)}<path d="M2.500 23h27M8 27.500h16"/>`,
+tn:`<path d="M16 2v3M16 27v3M2 16h3M27 16h3M6 6l2.100 2.100M23.900 23.900L26 26M26 6l-2.100 2.100M8.100 23.900L6 26" stroke="#f0a03c"/><circle cx="16" cy="16" r="8.500" fill="#ffe066"/>${fc(16,15.4,.95)}`,
+ta:`<path d="M12 2.500v2.500M3.500 6.500l1.800 1.800M20.500 6.500l-1.800 1.800" stroke="#f0a03c"/><circle cx="12" cy="13.500" r="6.500" fill="#ffb36b"/><path d="M11 27c-7 0-6.500-8.500-.5-8.500 1-7.500 12-7.500 13 0 6.500 0 6.500 8.500 0 8.500z" fill="#fff"/>${fc(17,21,.95)}`,
+te:`<path d="M19.500 4A12.500 12.500 0 1028 21.500 11 11 0 0119.500 4z" fill="#cdbcff"/>${fc(11.8,17.5,.85)}<path d="M25 6.500v4M23 8.500h4" stroke="#f0a03c"/>`,
+tz:`<path d="M3 8v19M3 23h26v4M29 23v-3c0-3-2-4-5-4H12v7" fill="#bfe0ff"/><circle cx="8.500" cy="17.500" r="4.600" fill="#fff"/>${fc(8.6,17,.62,"z")}<path d="M18 11h4l-4-0M17 5.500h4.500L17 11h4.500M25 3h3l-3 4h3" fill="none" stroke-width="1.800"/>`});
 const I=(n,c)=>svg(P[n]||P.steth,c);
 const BLOB="M14 68c0-22 16-38 36-38s36 16 36 38c0 11-8 17-19 17H33c-11 0-19-6-19-17z";
 const AVF=(y,w,s)=>{w=w||11;s=s||1;return `<g><ellipse cx="${50-w}" cy="${y}" rx="${3.6*s}" ry="${4.4*s}" fill="#2b1d33"/><ellipse cx="${50+w}" cy="${y}" rx="${3.6*s}" ry="${4.4*s}" fill="#2b1d33"/><circle cx="${50-w-1.2*s}" cy="${y-1.8*s}" r="${1.4*s}" fill="#fff"/><circle cx="${50+w-1.2*s}" cy="${y-1.8*s}" r="${1.4*s}" fill="#fff"/><ellipse cx="${50-w-7}" cy="${y+7}" rx="5.5" ry="3.4" fill="#ff8fb1" opacity=".65"/><ellipse cx="${50+w+7}" cy="${y+7}" rx="5.5" ry="3.4" fill="#ff8fb1" opacity=".65"/><path d="M46.4 ${y+5}q1.8 2.6 3.6 0q1.8 2.6 3.6 0" fill="none" stroke="#2b1d33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>`};
@@ -558,7 +558,7 @@ function listMeds(){
 }
 /* ---------- taking the medicines: a tick for each dose of each day ---------- */
 /* four times of day; midday ("n") stays only for a medicine that was already taken at midday and again in the afternoon */
-const WHEN={m:T("Morning"),n:T("Midday"),a:LANG==="el"?"Μεσημέρι / απόγευμα":T("Afternoon"),e:T("Evening"),z:T("Bedtime")};
+const WHEN={m:T("Morning"),n:T("Midday"),a:LANG==="el"?"Μεσημέρι":T("Afternoon"),e:T("Evening"),z:T("Bedtime")};
 const SLOTS=[["m",/πρωι|prwi|proi|morning|breakfast/],["n",/μεσημ|mesim|mesh?m|lunch|midday|(^|[^r])noon/],["a",/απογευμ|apogev|afternoon/],["e",/βραδ|vrad|brad|evening|dinner|(^|\W)night/],["z",/υπνο[^σ]?|κοιμηθ|bedtime|before bed|sleep/]];
 const slots=m=>{const l=slotsRaw(m);return l.includes("n")&&!l.includes("a")?l.map(s=>s==="n"?"a":s):l};
 const slotI=s=>s==="m"?I("tm")+I("tn"):I("t"+s),slotKeys=m=>Object.keys(WHEN).filter(k=>k!=="n"||m&&slots(m).includes("n"));
