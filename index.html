@@ -146,6 +146,14 @@ textarea.ln:not(#x){border:0;border-radius:0;padding:0 2px;min-height:60px;resiz
 .bw.dk{--ink:#f4f4f6;--mut:#b4b4bd;--line:#3d3d45;--bg:#18181b;--card:#232327;--soft:#2e2e34;--deep:#ededf1;--g1:#ffffff12;--g2:#ffffff0d;--g3:#ffffff0a}.black.dk{--bg:#000;--card:#131315;--soft:#222226}
 .black .pri svg{stroke:currentColor}.bw .pri{box-shadow:0 3px 0 #85858f}.white:not(.dk) :is(.pri,.on,.opt input:checked+span),.black.dk :is(.pri,.on,.opt input:checked+span){outline:2px solid #85858f;outline-offset:-2px}.bw :is(button,a,.opt input):focus-visible,.bw .opt input:focus-visible+span{outline:3px solid var(--deep)}.white:not(.dk) .mine{border-color:#85858f}
 .big #dlg:not(.pop){height:calc(100dvh / 1.28);max-height:none}.big #dlg.pop{max-height:calc(84dvh / 1.28)}.big #adlg{max-height:calc(90dvh / 1.28)}
+/* the list of specialties keeps its height while it is being searched, with the search box always in sight */
+#adlg:has(#sq){height:min(94dvh,1000px)}.big #adlg:has(#sq){height:calc(90dvh / 1.28)}#sq{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:3;box-shadow:0 0 0 7px var(--bg)}
+#ferr:not(:empty){position:sticky;top:calc(62px + env(safe-area-inset-top));z-index:2;background:var(--bg);padding:6px 0;margin:0}.pop #ferr:not(:empty){top:54px;background:var(--card)}
+/* .kb: the on-screen keyboard is open. Windows use only the part of the screen that is left (--kt above it, --kb under it, --kh high) */
+:root{--z:1}.big{--z:1.28}dialog :is(input,textarea,select){scroll-margin:120px 0 96px}
+.kb dialog[open]{top:calc(var(--kt)/var(--z))!important;bottom:calc(var(--kb)/var(--z))!important;max-height:calc(var(--kh)/var(--z))!important}
+.kb #dlg:not(.pop),.kb #adlg:has(#sq){height:calc(var(--kh)/var(--z))!important}.kb #dlg.pop{max-height:calc((var(--kh) - 12px)/var(--z))!important}
+.kb #dlg .dlg,.kb .foot{padding-bottom:12px}.kb nav{display:none}.kb #toast{bottom:calc(var(--kb) + 14px)}
 .calm *{animation:none!important}.calm .sky svg{display:none}
 /* iPhones zoom the page when a field's text is under 16px */
 @supports(-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}
@@ -687,7 +695,7 @@ function specSheet(){
  <input id="sq" type="search" autocomplete="off" placeholder="${T("Search specialties")}" aria-label="${T("Search specialties")}"><button type="button" class="other" id="sother" data-a="specown">${I("plus")}${T("Other: write my own")}</button>
  <div id="ownbox" hidden><label class="f">${T("My own specialty")}<input id="ownspec" autocomplete="off" maxlength="60"></label><button class="pri" style="margin-top:8px">${T("Add this")}</button></div>
  ${[["o",T("Added by me")],["c",T("Most common")],["m",T("More specialties")],["s",T("Surgeons")],["t",T("Therapy and care")],["x",T("Tests and labs")]].map(([g,l])=>{const a=[...own,...std].filter(x=>x.g===g);if(g!=="c")a.sort((x,y)=>x.n.localeCompare(y.n,"el"));return a.length?`<section class="sg"><h2>${l}</h2><div class="specs">${a.map(tile).join("")}</div></section>`:""}).join("")}<p class="mut" id="snone" hidden>${T("Not on the list? Add it with “Other”.")}</p></form>`;
- $("#sq").oninput=()=>{const q=norm($("#sq").value).split(/\s+/).filter(Boolean);let n=0;document.querySelectorAll("#adlg .sg").forEach(g=>{let k=0;g.querySelectorAll("[data-s]").forEach(b=>{const ok=q.every(w=>b.dataset.s.includes(w));b.hidden=!ok;if(ok)k++});g.hidden=!k;n+=k});$("#snone").hidden=n>0};
+ $("#sq").oninput=()=>{const q=norm($("#sq").value).split(/\s+/).filter(Boolean);let n=0;document.querySelectorAll("#adlg .sg").forEach(g=>{let k=0;g.querySelectorAll("[data-s]").forEach(b=>{const ok=q.every(w=>b.dataset.s.includes(w));b.hidden=!ok;if(ok)k++});g.hidden=!k;n+=k});$("#snone").hidden=n>0;$("#adlg").scrollTop=0};
  $("#adlg").showModal();$("#adlg").scrollTop=0}
 function specOwn(){$("#ownbox").hidden=false;$("#sother").hidden=true;const x=$("#ownspec");if(!x.value)x.value=$("#sq").value.trim();x.focus()}
 function drawRate(){if($("#doubt"))$("#doubt").innerHTML=[["good",T("Look into it / second opinion")],["bad",T("Something felt off")]].map(([k,l])=>`<button type="button" data-a="doubt" data-id="${k}" class="dbtn ${k}${F.o.doubt===k?" sel":""}" aria-pressed="${F.o.doubt===k}">${I(DBT[k][1])}${l}</button>`).join("");if($("#comf"))$("#comf").innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-a="comf" data-id="${i}" aria-label="${CMF[i]}" aria-pressed="${F.o.ease===i}">${heart(i<=F.o.ease)}</button>`).join("")+`<b>${CMF[F.o.ease||0]}</b>`;$("#rate").innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-a="rate" data-id="${i}" aria-label="${i}${T(" stars")}" aria-pressed="${F.o.rating===i}">${star(i<=F.o.rating,1)}</button>`).join("")+`<b>${["",T("Never again"),T("So-so"),T("Good"),T("Very good"),T("Amazing!")][F.o.rating]}</b>`}
@@ -715,11 +723,19 @@ async function removeForm(){const o=F.o,gone=F.kind==="visit"?[S.v.find(v=>v.id=
  try{await del(gone.map(x=>x.id))}catch(e){fail(e);return}
  const ids=new Set(gone.map(x=>x.id));S.d=S.d.filter(x=>!ids.has(x.id));S.v=S.v.filter(x=>!ids.has(x.id));setDraft(null);F.dirty=false;$("#dlg").close();if(F.kind==="doctor")location.hash="doctors";render();
  toast(T("Deleted"),T("Undo"),async()=>{try{await put(...gone);await load();render()}catch(e){fail(e)}})}
+/* phones slide the keyboard over the page without telling the layout, so the windows are fitted to what is still visible */
+const vv=window.visualViewport;let kbH=0;
+function kbFit(){const r=document.documentElement,H=r.clientHeight,on=vv.scale<1.05&&H-vv.height>120,h=on?Math.round(vv.height):0,t=Math.max(0,Math.round(vv.offsetTop));
+ r.classList.toggle("kb",on);if(on){r.style.setProperty("--kt",t+"px");r.style.setProperty("--kh",h+"px");r.style.setProperty("--kb",Math.max(0,H-t-h)+"px")}
+ if(h!==kbH){kbH=h;if(on)kbShow()}}
+const kbShow=()=>{const a=document.activeElement;if(kbH&&a?.matches("dialog input,dialog textarea"))a.scrollIntoView({block:"nearest"})};
+if(vv){vv.addEventListener("resize",kbFit);vv.addEventListener("scroll",kbFit);document.addEventListener("focusin",()=>setTimeout(kbShow,60))}
 /* a tap outside the little window closes it; what was typed is kept as a draft */
 $("#dlg").addEventListener("pointerdown",e=>{const d=$("#dlg");if(e.target!==d||!d.classList.contains("pop"))return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()});
 $("#dlg").addEventListener("close",()=>{if(F?.dirty)toast(T("Kept as a draft"));render()});
 $("#adlg").addEventListener("submit",async e=>{e.preventDefault();if($("#ownspec")){if($("#ownbox").hidden){const v=[...document.querySelectorAll("#adlg [data-s]")].filter(b=>!b.hidden);if($("#sq").value.trim()&&v.length===1)v[0].click();else if(!v.length)specOwn();return}const x=$("#ownspec").value.trim();if(!x){$("#ownspec").focus();return}F.o.spec="";A.spec(specShow(x));return}const m=$("#amail").value.trim(),p=$("#apass").value;if(await auth((Au,a)=>anew?Au.createUserWithEmailAndPassword(a,m,p):Au.signInWithEmailAndPassword(a,m,p)))inside()});
 $("#adlg").addEventListener("close",()=>{if($("#adlg").open)return;$("#adlg").innerHTML="";render()});
+$("#dlg").addEventListener("input",()=>{$("#ferr").textContent=""});
 $("#dlg").addEventListener("submit",e=>{e.preventDefault();saveForm()});
 
 /* ---------- backup ---------- */
