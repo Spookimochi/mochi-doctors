@@ -42,7 +42,7 @@ header.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .doc .av{grid-row:1/4}.doc h3{font-size:17px;overflow-wrap:anywhere}.doc .last{grid-column:1/-1;border-top:2px dashed color-mix(in srgb,var(--ink) 18%,transparent);margin-top:8px;padding-top:8px;font-size:14px}
 .av{width:64px;height:64px;position:relative;display:block}.av svg{width:100%;height:100%}.av .sic{position:absolute;right:-6px;bottom:-4px;width:30px;height:30px;padding:3px;background:var(--card);border-radius:50%;border:2px solid var(--line)}
 .av.big{width:104px;height:104px}.av.big .sic{width:42px;height:42px;padding:5px}
-.hs{display:inline-flex;gap:2px;vertical-align:middle}.hs svg{width:19px;height:19px}.hs .o path{fill:none;opacity:.45}
+.hs{display:inline-flex;gap:2px;vertical-align:middle}.hs svg{width:19px;height:19px}.hs.cu svg{width:29px;height:29px}.s1{fill:#e9b13a;stroke:#e9b13a;stroke-width:15}.s2{fill:#ffdc5e;stroke:#ffdc5e;stroke-width:8}.o .s1{fill:var(--line);stroke:var(--line)}.o .s2{fill:var(--soft);stroke:var(--soft)}
 .tag{display:inline-block;border-radius:99px;padding:2px 11px;font-size:14px;font-weight:700;background:var(--p1)}.tag.yes{background:var(--p2);color:var(--ok)}.tag.no{background:var(--p0);color:var(--no)}.tag.some{background:var(--p3)}.tag.unk{background:var(--p4)}
 .doc .tag{background:var(--card)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:10px 0 6px;scrollbar-width:none}.chips button{flex:none;padding:6px 14px}
@@ -56,7 +56,7 @@ label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 0}label.f>*{m
 fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:700;font-size:15px;padding:0;margin-bottom:6px}
 .opts{display:flex;gap:8px;flex-wrap:wrap}.opt{position:relative}.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.opt span{display:inline-flex;align-items:center;min-height:44px;padding:6px 15px;border:2px solid var(--line);border-radius:99px;background:var(--card);font-weight:700}
 .opt input:focus-visible+span{outline:3px solid var(--deep);outline-offset:2px}
-.rate{display:flex;align-items:center;gap:0;flex-wrap:wrap}.rate button{border:0;background:none;box-shadow:none;padding:4px;width:48px;height:48px}.rate svg{width:38px;height:38px}.rate .o path{fill:none;opacity:.5}
+.rate{display:flex;align-items:center;gap:0;flex-wrap:wrap}.rate button{border:0;background:none;box-shadow:none;padding:4px;width:48px;height:48px}.rate svg{width:38px;height:38px}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(640px,100%);max-width:100%;max-height:min(94dvh,1000px);border-radius:28px;box-shadow:0 20px 60px #0006;overscroll-behavior:contain}
 dialog::backdrop{background:#3f324899}
 .dlg{padding:18px 18px 0}.foot{position:sticky;bottom:0;z-index:2;background:var(--bg);display:flex;gap:10px;padding:12px 0 calc(14px + env(safe-area-inset-bottom));margin-top:16px;border-top:2px dashed var(--line)}.foot .pri{flex:1}
@@ -87,8 +87,23 @@ button.mine{border-radius:50%;padding:0;width:56px;height:56px;border:3px solid 
 .cols{display:flex;gap:12px;overflow-x:auto;padding:6px 6px 10px;flex-basis:100%}.cols>*{flex:none}
 .avs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.avs button{padding:0;border-radius:50%;aspect-ratio:1;overflow:hidden;min-height:0}.avs img{width:100%;height:100%}
 .goog{width:100%;background:#fff;color:#3f3248;border-color:#d9d2dd;box-shadow:0 3px 0 #d9d2dd;min-height:50px}.or{display:flex;align-items:center;gap:12px;margin:16px 0 0;color:var(--mut)}.or::before,.or::after{content:"";flex:1;border-top:2px dashed var(--line)}
-.dk nav a:not(.on) svg,.dk .o,.dk .sic,.dk .sky svg,.dk .kv svg{stroke:#d9c4e6}
+.dk nav a:not(.on) svg,.dk .sic,.dk .sky svg,.dk .kv svg{stroke:#d9c4e6}
 @media(max-width:480px){.pal{width:70px;height:74px}.top h1{font-size:22px}}
+.top .pal{width:56px;height:58px}.top h1{font-size:20px}.top{margin-bottom:8px!important}button.mine{width:46px;height:46px}
+.bar{display:flex;gap:8px}.bar input{flex:1;min-height:44px!important}.bar button{flex:none}
+.by{display:flex;align-items:center;gap:8px;margin:8px 0 10px;font-size:14px;font-weight:700;color:var(--mut)}.by .seg button{min-height:36px;padding:3px 12px;color:var(--ink)}.by .seg button.on{color:var(--on)}
+#list{columns:2 340px;column-gap:14px}.grp{break-inside:avoid;background:var(--card);border:2px solid var(--line);border-radius:20px;margin:0 0 12px;overflow:hidden}
+.grp summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 13px;cursor:pointer;background:var(--bgc);list-style:none}.grp summary::-webkit-details-marker{display:none}.grp summary svg{width:23px;height:23px;flex:none}.grp h2{font-size:16px;flex:1;overflow-wrap:anywhere}.grp summary small{background:var(--card);border-radius:99px;padding:0 9px;font-weight:700}
+.dl{display:flex;gap:10px;width:100%;min-height:50px;padding:7px 13px;border:0;border-top:1.5px solid var(--line);border-radius:0;box-shadow:none;background:none;text-align:left;font-weight:500;line-height:1.3}.dl b{display:block;overflow-wrap:anywhere}.dl small{display:block;font-size:13.5px}.dl .why{color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dl .end{flex:none;display:grid;justify-items:end;gap:3px}.dl .hs svg{width:17px;height:17px}.dl .tag{font-size:12.5px;padding:0 8px}
+.only{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.dh{display:flex;gap:14px;align-items:center;background:var(--bgc);border-radius:24px;padding:14px 16px;margin:4px 0 14px}.dh h1{font-size:22px;overflow-wrap:anywhere}.dh p{margin:0 0 4px}.dh .av.big{width:78px;height:78px;flex:none}.dh .av.big .sic{width:32px;height:32px;padding:3px}.dh .tag{margin-top:5px;background:var(--card)}
+.sec{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 15px 14px;margin:0 0 12px}.sec h2{font-size:16px;color:var(--deep)}.sec .kv{margin-top:8px}.sec>:first-child label.f,.sec>label.f:first-child{margin-top:0}
+textarea.ln:not(#x){border:0;border-radius:0;padding:0 2px;min-height:60px;resize:none;margin-top:4px;line-height:30px;background:repeating-linear-gradient(transparent 0 28px,var(--line) 28px 30px) local;overflow:hidden auto}
+@media(min-width:800px){.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+.visit{padding:12px 15px;border-radius:20px;box-shadow:none;margin-bottom:12px}.li{padding:7px 10px;margin-bottom:8px;box-shadow:none;border-radius:18px}
+#dlg{position:fixed;inset:0;width:100%;height:100dvh;max-height:none;margin:0;border-radius:0;box-shadow:none}#dlg::backdrop{background:var(--bg)}#dlg .dlg{max-width:760px;margin:auto;padding:0 16px calc(30px + env(safe-area-inset-bottom))}
+.fh{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 0 10px}.fh h1{flex:1;font-size:20px}
+.bare svg{stroke:currentColor}
 .calm *{animation:none!important}.calm .sky svg{display:none}
 </style></head><body>
 <div class="sky" id="sky" aria-hidden="true"></div>
@@ -103,6 +118,8 @@ button.mine{border-radius:50%;padding:0;width:56px;height:56px;border:3px solid 
 const K="#2b1d33";
 const svg=(b,c="",v="0 0 32 32")=>`<svg class="${c}" viewBox="${v}" fill="none" stroke="${K}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
 const HEART='<path d="M16 27C5 19 3 12 8 8.500c3-2 6 0 8 3 2-3 5-5 8-3 5 3.500 3 10.500-8 18.500z" fill="#ff7fb0"/>';
+const SP="M50 16l10 21 23 3.3-16.6 16 4 22.7L50 68.4 29.6 79l4-22.7L17 40.3 40 37z";
+const star=(on,cute)=>`<svg class="st${on?"":" o"}" viewBox="6 5 88 86" stroke-linejoin="round" aria-hidden="true"><path d="${SP}" class="s1"/><path d="${SP}" class="s2"/>${on?`<path d="M36 41l7-1.500" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>`:""}${on&&cute?`<g fill="#4a3320"><ellipse cx="42" cy="51" rx="3.300" ry="4.200"/><ellipse cx="58" cy="51" rx="3.300" ry="4.200"/></g><path d="M46.500 57q1.750 2.600 3.500 0q1.750 2.600 3.500 0" fill="none" stroke="#4a3320" stroke-width="2.200" stroke-linecap="round"/><g fill="#ff8fa8" opacity=".75"><ellipse cx="34.500" cy="57" rx="4.500" ry="2.800"/><ellipse cx="65.500" cy="57" rx="4.500" ry="2.800"/></g>`:""}</svg>`;
 const P={
 heart:HEART,
 star:'<path d="M16 3l3.800 8.200 8.700 1-6.500 6 1.800 8.800-7.800-4.400L8.200 27l1.800-8.800-6.500-6 8.700-1z" fill="#ffe58a"/>',
@@ -128,7 +145,7 @@ map:'<path d="M16 29C9 20 6 16 6 12a10 10 0 0 1 20 0c0 4-3 8-10 17z" fill="#ff9e
 clock:'<circle cx="16" cy="16" r="12" fill="#fff2d4"/><path d="M16 9v7l5 3"/>',
 mail:'<rect x="3" y="7" width="26" height="19" rx="4" fill="#cfe4ff"/><path d="M4 10l12 8 12-8"/>',
 cal:'<rect x="4" y="6" width="24" height="22" rx="5" fill="#fff"/><path d="M4 13h24M11 3v6M21 3v6"/><path d="M16 25c-5-3-5-7-2-7 1 0 2 1 2 2 0-1 1-2 2-2 3 0 3 4-2 7z" fill="#ff7fb0"/>',
-plus:'<path d="M16 6v20M6 16h20" stroke-width="4"/>',pen:'<path d="M6 26l2-7L22 5l5 5-14 14z" fill="#ffe58a"/>'
+plus:'<path d="M16 6v20M6 16h20" stroke-width="4"/>',back:'<path d="M20 6L10 16l10 10" stroke-width="4"/>',pen:'<path d="M6 26l2-7L22 5l5 5-14 14z" fill="#ffe58a"/>'
 };
 const I=(n,c)=>svg(P[n]||P.steth,c);
 const BLOB="M14 68c0-22 16-38 36-38s36 16 36 38c0 11-8 17-19 17H33c-11 0-19-6-19-17z";
@@ -171,19 +188,21 @@ const sicon=s=>{const n=norm(s);if(!n)return"steth";const f=SPEC.find(x=>norm(x[
 const hue=d=>{let h=0;for(const c of norm(d.spec)||d.id)h=(h*31+c.charCodeAt(0))>>>0;return h%6};
 const myPic=()=>/^data:image\/(jpeg|png|webp);base64,[\w+\/=]+$/.test(S.p.photo||"")?S.p.photo:avUrl(AVS[0]);
 const face=(d,big)=>`<span class="av${big?" big":""}">${mochi(d.rating>=4?2:d.rating&&d.rating<=2?1:0,hue(d)+1,false)}${I(sicon(d.spec),"sic")}</span>`;
-const hearts=n=>n?`<span class="hs" role="img" aria-label="${n} στα 5">${[1,2,3,4,5].map(i=>svg(HEART,i<=n?"":"o")).join("")}</span>`:'<small>Χωρίς βαθμό ακόμα</small>';
+const stars=(n,cute)=>n?`<span class="hs${cute?" cu":""}" role="img" aria-label="${n} στα 5">${[1,2,3,4,5].map(i=>star(i<=n,cute)).join("")}</span>`:"";
 const HELP={yes:"Βοήθησε",some:"Λίγο",no:"Δεν βοήθησε",unk:"Δεν ξέρω ακόμα"};
 const AGAIN={yes:"Ξαναπηγαίνω",some:"Ίσως ξαναπάω",no:"Δεν ξαναπάω"};
 const tag=(m,k)=>m[k]?`<span class="tag ${k}">${m[k]}</span>`:"";
 
 /* ---------- storage: IndexedDB, only on this device ---------- */
-let idb,S={d:[],v:[],p:{name:"",theme:"pink",mode:"auto",fx:true,health:"",photo:"",own:"",big:false,lastBackup:""}},Q={q:"",spec:"",sort:"recent",mq:""},fatal="";
+let idb,S={d:[],v:[],p:{name:"",theme:"pink",mode:"auto",fx:true,health:"",photo:"",own:"",big:false,lastBackup:""}},Q={q:"",by:"spec",shut:new Set(),mq:""},fatal="";
 const open_=()=>new Promise((ok,no)=>{const r=indexedDB.open("mochi-doctors",1);r.onupgradeneeded=()=>r.result.createObjectStore("items",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const tx=(mode,fn)=>new Promise((ok,no)=>{const t=idb.transaction("items",mode),q=fn(t.objectStore("items"));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error||new Error("αποτυχία εγγραφής"))});
 // Every change gets a time (upd) and waits as "dirty" until the account has it. Deleted things leave a marker, so other devices delete them too.
 const raw=a=>tx("readwrite",s=>{a.forEach(x=>s.put(x))});
-const put=async(...a)=>{const t=Date.now();a.forEach(x=>{x.upd=t;x.dirty=1});await raw(a);push()};
-const del=async ids=>{const t=Date.now();await raw(ids.map(id=>({id,kind:"gone",upd:t,dirty:1})));push()};
+/* who wrote it: an account, or "" when nobody was signed in. Stays on the device. */
+const acct=()=>me?me.uid:(a=>a==="wait"?"":a||"")(LS.get("md-acct"));
+const put=async(...a)=>{const t=Date.now(),by=acct();a.forEach(x=>{x.upd=t;x.dirty=1;x.by=by});await raw(a);push()};
+const del=async ids=>{const t=Date.now();await raw(ids.map(id=>({id,kind:"gone",upd:t,dirty:1,by:acct()})));push()};
 const all=()=>tx("readonly",s=>s.getAll());
 async function load(){const a=await all();S.d=a.filter(x=>x.kind==="doctor");S.v=a.filter(x=>x.kind==="visit");const p=a.find(x=>x.kind==="prefs");if(p)Object.assign(S.p,p)}
 const savePrefs=()=>{const{dirty,...o}=S.p;return put({...o,id:"prefs",kind:"prefs"}).catch(fail)};
@@ -202,15 +221,15 @@ const say_=m=>{if(m!==syncMsg){syncMsg=m;const e=$("#sync");if(e)e.textContent=m
 async function signed(u){
  stopSync();me=u;LS.set("md-acct",u?u.uid:"");
  if(u){const own=LS.get("md-owner");
-  if(own&&own!==u.uid){const a=await all();if(a.some(x=>x.dirty)){toast("Εδώ υπάρχουν αλλαγές άλλου λογαριασμού που δεν ανέβηκαν. Μπες πρώτα με εκείνον.");await FB.Au.signOut(FB.auth);return}await wipe()}
+  if(own&&own!==u.uid){const a=await all(),free=a.filter(x=>x.dirty&&x.by===""&&x.kind!=="gone");if(a.some(x=>x.dirty&&x.by!==""&&x.by!==u.uid)){toast("Εδώ υπάρχουν αλλαγές άλλου λογαριασμού που δεν ανέβηκαν. Μπες πρώτα με εκείνον.");await FB.Au.signOut(FB.auth);return}await wipe();if(free.length){await raw(free);await load();look()}}
   startSync(u.uid,!own)}
  refresh()}
-async function wipe(){await tx("readwrite",s=>s.clear());LS.set("md-owner","");setDraft(null);S.d=[];S.v=[];S.p={...S.p,name:"",health:"",photo:"",trips:false,lastBackup:"",upd:0}}
+async function wipe(){await tx("readwrite",s=>s.clear());LS.set("md-owner","");S.d=[];S.v=[];S.p={...S.p,name:"",health:"",photo:"",trips:false,lastBackup:"",upd:0}}
 function stopSync(){if(unsub)unsub();unsub=null;ready=false}
 function startSync(uid,linking){
  say_("Συγχρονίζω…");const c=FB.D.collection(FB.db,"doctors",uid,"items");let chain=Promise.resolve();
  unsub=FB.D.onSnapshot(c,s=>{const got=s.docChanges().filter(x=>x.type!=="removed").map(x=>x.doc.data()),cached=s.metadata.fromCache;
-  chain=chain.then(async()=>{if(me?.uid!==uid)return;await take(got,linking);if(!cached&&!ready){linking=false;ready=true;LS.set("md-owner",uid);fromTrips(uid)}if(ready)await push()}).catch(e=>say_("Δεν συγχρονίστηκε: "+(e.message||e)))},
+  chain=chain.then(async()=>{if(me?.uid!==uid)return;await take(got,linking);let n=0;if(!cached&&!ready){linking=false;ready=true;LS.set("md-owner",uid);n=(await all()).filter(x=>x.dirty&&(x.kind==="doctor"||x.kind==="visit")).length;fromTrips(uid)}if(ready)await push();if(n&&!(await all()).some(x=>x.dirty&&x.kind!=="prefs"))toast("Ό,τι είχες γράψει μπήκε στον λογαριασμό σου")}).catch(e=>say_("Δεν συγχρονίστηκε: "+(e.message||e)))},
  e=>{stopSync();say_(e.code==="permission-denied"?"Συνδέθηκες, αλλά ο συγχρονισμός δεν έχει ενεργοποιηθεί ακόμα στο Firebase. Όλα μένουν σε αυτή τη συσκευή.":"Ο συγχρονισμός σταμάτησε. Όλα μένουν σε αυτή τη συσκευή.")})}
 /* first time here: start with the nickname and photo of the person's own Spookimochi profile (read only) */
 async function fromTrips(uid){if(S.p.trips||(S.p.name&&S.p.photo))return;try{const{D,db}=FB,[u,p]=await Promise.all([D.getDoc(D.doc(db,"users",uid)),D.getDoc(D.doc(db,"pub",uid))]);if(me?.uid!==uid)return;
@@ -224,12 +243,13 @@ async function take(got,linking){
 async function push(){
  if(!ready||!me)return;if(pushing){again=true;return}pushing=true;const uid=me.uid;
  try{do{again=false;const l=(await all()).filter(x=>x.dirty);if(l.length)say_("Συγχρονίζω…");
-  for(let i=0;i<l.length;i+=300){const part=l.slice(i,i+300),b=FB.D.writeBatch(FB.db);for(const{dirty,...o}of part)b.set(FB.D.doc(FB.db,"doctors",uid,"items",o.id),o);await b.commit();
-   await tx("readwrite",s=>{for(const x of part){const q=s.get(x.id);q.onsuccess=()=>{const c=q.result;if(c&&c.upd===x.upd){delete c.dirty;s.put(c)}}}})}
+  for(let i=0;i<l.length;i+=300){const part=l.slice(i,i+300),b=FB.D.writeBatch(FB.db);for(const{dirty,by,...o}of part)b.set(FB.D.doc(FB.db,"doctors",uid,"items",o.id),o);await b.commit();
+   await tx("readwrite",s=>{for(const x of part){const q=s.get(x.id);q.onsuccess=()=>{const c=q.result;if(c&&c.upd===x.upd){delete c.dirty;delete c.by;s.put(c)}}}})}
  }while(again&&ready);say_("Όλα είναι στον λογαριασμό σου")}catch(e){say_(navigator.onLine?"Κάποιες αλλαγές δεν ανέβηκαν. Θα ξαναδοκιμάσω.":"Χωρίς ίντερνετ. Θα ανέβουν μόλις συνδεθείς.")}finally{pushing=false}}
 addEventListener("online",()=>push());
 /* redraw, unless someone is typing */
 let later=false;function refresh(){if(document.querySelector("dialog[open]")||/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName||"")){later=true;return}later=false;render()}
+document.addEventListener("focusout",e=>{if(e.target.dataset?.dk)saveNote()});
 document.addEventListener("focusout",()=>setTimeout(()=>{if(later)refresh()},0));
 const AE={"auth/invalid-credential":"Λάθος email ή κωδικός.","auth/wrong-password":"Λάθος email ή κωδικός.","auth/user-not-found":"Λάθος email ή κωδικός.","auth/email-already-in-use":"Υπάρχει ήδη λογαριασμός με αυτό το email. Πάτα «Έχω λογαριασμό».","auth/weak-password":"Ο κωδικός θέλει τουλάχιστον 6 χαρακτήρες.","auth/invalid-email":"Κάτι λείπει από το email.","auth/missing-password":"Γράψε τον κωδικό.","auth/network-request-failed":"Χρειάζεται ίντερνετ για τη σύνδεση.","auth/too-many-requests":"Πολλές προσπάθειες. Δοκίμασε σε λίγα λεπτά.","auth/unauthorized-domain":"Αυτή η διεύθυνση δεν επιτρέπεται ακόμα για σύνδεση.","auth/popup-closed-by-user":"","auth/cancelled-popup-request":""};
 let anew=false;
@@ -241,7 +261,7 @@ function acctForm(){const mail=$("#amail")?.value||"";$("#adlg").innerHTML=`<for
  <div class="row sp" style="margin-top:8px"><button type="button" class="bare" data-a="anew">${anew?"Έχω λογαριασμό":"Δεν έχω λογαριασμό"}</button>${anew?"":`<button type="button" class="bare" data-a="forgot">Ξέχασα τον κωδικό</button>`}</div><div class="foot"><button type="button" class="gro" data-a="aclose">Κλείσιμο</button></div></form>`}
 async function auth(fn){const er=$("#aerr");er.textContent="Μια στιγμή…";try{await fbStart();await fn(FB.Au,FB.auth);return true}catch(e){er.textContent=e.code in AE?AE[e.code]:navigator.onLine?"Δεν τα κατάφερα να συνδεθώ. Δοκίμασε ξανά.":AE["auth/network-request-failed"];return false}}
 const inside=()=>{$("#adlg").close();render();toast("Συνδέθηκες!");burst(innerWidth/2,innerHeight/2,12)};
-async function signOut(){await push();const left=(await all()).some(x=>x.dirty);await FB.Au.signOut(FB.auth);if(left)toast("Αποσυνδέθηκες. Κάποιες αλλαγές δεν είχαν ανέβει, γι' αυτό τις κράτησα εδώ.");else{await wipe();location.hash="doctors";toast("Αποσυνδέθηκες. Τα πάντα είναι στον λογαριασμό σου.")}render()}
+async function signOut(){if(getDraft()){location.hash="doctors";render();toast("Έχεις κάτι μισοτελειωμένο. Αποθήκευσέ το ή πέτα το πρώτα.");return false}await push();const left=(await all()).some(x=>x.dirty);await FB.Au.signOut(FB.auth);if(left)toast("Αποσυνδέθηκες. Κάποιες αλλαγές δεν είχαν ανέβει, γι' αυτό τις κράτησα εδώ.");else{await wipe();location.hash="doctors";toast("Αποσυνδέθηκες. Τα πάντα είναι στον λογαριασμό σου.")}render()}
 function acctCard(){const by=k=>me&&(me.providerData||[]).some(p=>p.providerId===k);return`<section class="card"><h2>Λογαριασμός</h2>${me?`<div class="set"><span>Μέσα με ${by("google.com")?"Google":"email"}<small class="mut" style="overflow-wrap:anywhere">${esc(me.email||"")}</small><small id="sync" role="status">${esc(syncMsg)}</small></span></div>${by("password")?`<div class="set"><span>Κωδικός<small>Σου στέλνουμε email για να βάλεις νέο</small></span><button data-a="newpass">Αλλαγή</button></div>`:by("google.com")?`<div class="set"><span>Κωδικός<small>Τον κρατάει η Google, εδώ δεν φαίνεται ποτέ</small></span><a class="btn" href="https://myaccount.google.com/security" target="_blank" rel="noopener">Ασφάλεια Google</a></div>`:""}<div class="set"><button data-a="switch">Άλλος λογαριασμός</button><button data-a="signout">Αποσύνδεση</button></div>`:LS.get("md-acct")&&LS.get("md-acct")!=="wait"?`<p class="mut">${navigator.onLine?"Συνδέομαι…":"Χωρίς ίντερνετ. Θα συνδεθώ μόλις επιστρέψει."}</p>`:`<p>Συνδέσου για να βλέπεις τους γιατρούς σου και στο κινητό και στον υπολογιστή.</p><button class="goog" data-a="google1">${GLOGO}Συνέχεια με Google</button><p style="text-align:center"><button class="bare" data-a="login">Με email</button></p>`}</section>`}
 
 /* ---------- look ---------- */
@@ -253,7 +273,7 @@ function look(){const p=S.p,dk=p.mode==="dark"||(p.mode==="auto"&&matchMedia("(p
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",look);
 $("#sky").innerHTML=[["heart",4,12],["sparkle",90,9],["pill",92,44],["flower",3,50],["plaster",88,76],["star",7,84],["steth",50,4],["heart",60,92]].map(([n,x,y],i)=>I(n).replace("<svg",`<svg style="left:${x}%;top:${y}%;animation-delay:-${i*.8}s"`)).join("");
 const calm=()=>!S.p.fx||matchMedia("(prefers-reduced-motion:reduce)").matches;
-function burst(x,y,n=7){if(calm())return;const k=["heart","sparkle","star","pill","flower"];for(let i=0;i<n;i++){const s=document.createElement("span");s.className="bu";s.innerHTML=I(k[i%5]);s.style.cssText=`left:${x-11}px;top:${y-11}px;--x:${Math.random()*150-75}px;--y:${-30-Math.random()*80}px`;(document.querySelector("dialog[open]")||document.body).append(s);setTimeout(()=>s.remove(),950)}}
+function burst(x,y,n=7){if(calm())return;const k=["star","sparkle","heart","star","flower"];for(let i=0;i<n;i++){const s=document.createElement("span");s.className="bu";s.innerHTML=I(k[i%5]);s.style.cssText=`left:${x-11}px;top:${y-11}px;--x:${Math.random()*150-75}px;--y:${-30-Math.random()*80}px`;(document.querySelector("dialog[open]")||document.body).append(s);setTimeout(()=>s.remove(),950)}}
 let tt;function toast(m,label,fn){const t=$("#toast");t.textContent=m;if(label){const b=document.createElement("button");b.textContent=label;b.onclick=()=>{t.className="";fn()};t.append(b)}t.className="show";clearTimeout(tt);tt=setTimeout(()=>t.className="",label?9000:3500)}
 
 /* ---------- pages ---------- */
@@ -266,7 +286,7 @@ function render(){
  if(fatal){$("#app").innerHTML=`<section class="card err"><h1>Δεν μπορώ να αποθηκεύσω εδώ</h1><p>${esc(fatal)}</p><p>Δοκίμασε κανονικό παράθυρο και όχι ανώνυμη περιήγηση.</p></section>`;return}
  $("#app").innerHTML=(id&&doc(id)?pageDoctor(doc(id)):r==="visits"?pageVisits():r==="meds"?pageMeds():r==="me"?pageMe():pageDoctors());
  if(r==="me"&&!me&&navigator.onLine)fbStart().catch(()=>{});
- if($("#list"))listDoctors();if($("#mlist"))listMeds();
+ document.querySelectorAll("textarea.ln").forEach(grow);if($("#list"))listDoctors();if($("#mlist"))listMeds();
 }
 function lists(){const u=a=>[...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"el")).map(x=>`<option value="${esc(x)}">`).join("");$("#specs").innerHTML=u([...SPEC.map(x=>x[0]),...S.d.map(d=>d.spec)]);$("#cities").innerHTML=u(S.d.map(d=>d.city));$("#mednames").innerHTML=u(S.v.flatMap(v=>v.meds.map(m=>m.name)))}
 const SAY=["Να πίνεις νερό!","Μια βαθιά ανάσα…","Τα πας περίφημα!","Θυμάμαι εγώ για σένα","Μπουπ!","Ξεκουράσου λίγο σήμερα","Πάρε μαζί τις εξετάσεις σου","Μικρά βήματα, μεγάλη φροντίδα"];
@@ -276,22 +296,25 @@ function backupCard(){const n=S.d.length+S.v.length;if(me||n<5||(S.p.lastBackup&
 function pageDoctors(){
  const nx=S.v.filter(isNext).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0],todo=S.v.filter(v=>v.date&&!isNext(v)&&blank(v)&&doc(v.doctorId)).sort((a,b)=>b.date.localeCompare(a.date))[0];
  let h=`<header class="top"><button class="pal" data-a="pal" aria-label="Το mochi σου">${mochi(0)}</button><div class="gro"><h1>Mochi Doctors</h1><p class="say" id="say">${greet()}</p></div><button class="mine" data-a="go" data-id="me" aria-label="Το προφίλ μου"><img class="me" src="${myPic()}" alt=""></button></header>${draftCard()}`;
- if(!S.d.length)return h+`<section class="card empty">${mochi(2)}<h2>Ποιον γιατρό θυμάσαι πρώτο;</h2><p>Γράψε τον εδώ, βάλε του καρδούλες και πρόσθεσε τι έγινε σε κάθε ραντεβού.</p><button class="pri" data-a="newdoc">${I("plus")}Πρόσθεσε γιατρό</button><p>${me?"":`<button class="bare" data-a="login">Έχω ήδη λογαριασμό</button>`}<button class="bare" data-a="import">Έχω αντίγραφο</button></p></section>`;
+ if(!S.d.length)return h+`<section class="card empty">${mochi(2)}<h2>Ποιον γιατρό θυμάσαι πρώτο;</h2><p>Γράψε τον εδώ, βάλε του αστεράκια και πρόσθεσε τι έγινε σε κάθε ραντεβού.</p><button class="pri" data-a="newdoc">${I("plus")}Πρόσθεσε γιατρό</button><p>${me?"":`<button class="bare" data-a="login">Έχω ήδη λογαριασμό</button>`}<button class="bare" data-a="import">Έχω αντίγραφο</button></p></section>`;
  if(nx&&doc(nx.doctorId))h+=`<h2 style="margin:4px 0 8px">Επόμενο ραντεβού</h2>${vrow(nx)}`;
  if(todo)h+=`<section class="card row sp"><span class="gro"><b>Πώς πήγε στις ${esc(asDate(todo.date).toLocaleDateString("el-GR",{day:"numeric",month:"long"}))};</b><br><small>${esc(doc(todo.doctorId).name)}: γράψ' το όσο το θυμάσαι.</small></span><button class="pri" data-a="editvisit" data-id="${todo.id}">Γράψε</button></section>`;
- const sp=[...new Set(S.d.map(d=>d.spec).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"el"));if(Q.spec&&!sp.includes(Q.spec))Q.spec="";
- return h+`<div class="row sp" style="margin:6px 0 10px"><h2>Οι γιατροί μου</h2><span class="row"><button data-a="newvisit">${I("cal")}Ραντεβού</button><button class="pri" data-a="newdoc">${I("plus")}Γιατρός</button></span></div>
- <div class="find"><input id="q" type="search" placeholder="Όνομα, πόλη, φάρμακο…" aria-label="Αναζήτηση παντού" value="${esc(Q.q)}"><select id="sort" aria-label="Ταξινόμηση">${[["recent","Πρόσφατοι"],["rating","Καλύτεροι"],["name","Α-Ω"]].map(([k,l])=>`<option value="${k}"${Q.sort===k?" selected":""}>${l}</option>`).join("")}</select></div>
- <div class="chips">${["",...sp].map(s=>`<button data-a="spec" data-id="${esc(s)}" class="${Q.spec===s?"on":""}" aria-pressed="${Q.spec===s}">${esc(s||"Όλοι")}</button>`).join("")}</div><div class="grid" id="list"></div><div style="margin-top:18px">${backupCard()}</div>`;
+ return h+`<div class="bar"><input id="q" type="search" placeholder="Ψάξε όνομα, πόλη, φάρμακο" aria-label="Αναζήτηση παντού" value="${esc(Q.q)}"><button class="pri" data-a="newdoc">${I("plus")}Γιατρός</button></div>
+ <div class="by"><span>Ανά</span>${seg("by",Q.by,[["spec","Ειδικότητα"],["city","Πόλη"],["rating","Βαθμό"]])}</div><div id="list"></div>${me?"":`<p class="only"><span>Γραμμένα μόνο σε αυτή τη συσκευή.</span><button class="bare" data-a="login">Σύνδεση</button></p>`}${backupCard()}`;
 }
 function hit(d,q){// returns "" when the doctor's own details match, a hint when a visit does, null when nothing does
- const ok=s=>q.every(w=>s.includes(w));if(ok(norm([d.name,d.spec,d.city,d.address,d.area,d.phone,d.phone2,d.comments,d.from].join(" "))))return"";
+ const ok=s=>q.every(w=>s.includes(w));if(ok(norm([d.name,d.spec,d.city,d.address,d.area,d.phone,d.phone2,d.comments,d.why,d.from].join(" "))))return"";
  for(const v of visits(d.id)){const m=v.meds.find(m=>q.some(w=>norm(m.name+" "+m.notes).includes(w)));if(ok(norm([d.name,d.spec,d.city,v.reason,v.what,v.diag,v.advice,...v.meds.flatMap(m=>[m.name,m.dose,m.notes])].join(" "))))return m?"Φάρμακο: "+m.name:"Στο ραντεβού: "+(v.reason||v.diag||nice(v.date))}return null}
+const GR={spec:d=>d.spec||"Χωρίς ειδικότητα",city:d=>d.city||"Χωρίς πόλη",rating:d=>d.rating||0};
+const RATE=["Χωρίς βαθμό","Ποτέ ξανά","Μέτριοι","Καλοί","Πολύ καλοί","Τέλειοι"];
 function listDoctors(){
- const q=norm(Q.q).split(/\s+/).filter(Boolean),seen=new Map(S.d.map(d=>[d.id,lastSeen(d)?.date||""]));
- const a=S.d.filter(d=>!Q.spec||d.spec===Q.spec).map(d=>[d,q.length?hit(d,q):""]).filter(x=>x[1]!==null).sort(([a],[b])=>Q.sort==="rating"?(b.rating||0)-(a.rating||0)||a.name.localeCompare(b.name,"el"):Q.sort==="name"?a.name.localeCompare(b.name,"el"):seen.get(b.id).localeCompare(seen.get(a.id))||b.created-a.created);
- $("#list").innerHTML=a.map(([d,h])=>{const l=lastSeen(d);return`<button class="doc" style="--bgc:var(--p${hue(d)})" data-a="go" data-id="d-${d.id}">${face(d)}<h3>${esc(d.name)}</h3><span class="mut" style="color:inherit">${esc([d.spec,d.city].filter(Boolean).join(", "))}</span><span>${hearts(d.rating)}</span><span class="last">${h?`<b>${esc(h)}</b>`:l?`${nice(l.date)}${l.reason?": "+esc(l.reason):""}`:"Κανένα ραντεβού ακόμα"} ${tag(AGAIN,d.again)}</span></button>`}).join("")||`<div class="card empty">${mochi(1)}<h3>Δεν βρήκα κάτι τέτοιο</h3><p class="mut">Δοκίμασε μια μικρότερη λέξη ή διάλεξε «Όλοι».</p></div>`;
+ const q=norm(Q.q).split(/\s+/).filter(Boolean),g=new Map(),of=GR[Q.by];
+ for(const d of S.d){const h=q.length?hit(d,q):"";if(h===null)continue;const k=Q.by==="rating"?of(d):norm(of(d)).trim();if(!g.has(k))g.set(k,{n:of(d),l:[]});g.get(k).l.push([d,h])}
+ const a=[...g.entries()].sort(([a,x],[b,y])=>Q.by==="rating"?b-a:(/^Χωρίς/.test(x.n)-/^Χωρίς/.test(y.n))||x.n.localeCompare(y.n,"el"));
+ $("#list").innerHTML=a.map(([k,{n,l}])=>{const id=Q.by+":"+k;l.sort(([a],[b])=>(b.rating||0)-(a.rating||0)||a.name.localeCompare(b.name,"el"));
+  return`<details class="grp" data-g="${esc(id)}"${q.length||!Q.shut.has(id)?" open":""}><summary style="--bgc:var(--p${Q.by==="spec"?hue(l[0][0]):Q.by==="city"?1:3})">${Q.by==="rating"?(n?star(1,1):star(0)):I(Q.by==="city"?"map":sicon(l[0][0].spec))}<h2>${esc(Q.by==="rating"?RATE[n]:n)}</h2><small>${l.length}</small></summary>${l.map(([d,h])=>dline(d,h)).join("")}</details>`}).join("")||`<div class="card empty">${mochi(1)}<h3>Δεν βρήκα κάτι τέτοιο</h3><p class="mut">Δοκίμασε μια μικρότερη λέξη.</p></div>`;
 }
+function dline(d,h){const l=lastSeen(d),why=d.why||l?.reason||"";return`<button class="dl" data-a="go" data-id="d-${d.id}"><span class="gro"><b>${esc(d.name)}</b><small>${esc([Q.by==="spec"?"":d.spec,Q.by==="city"?"":d.city,l?nice(l.date):""].filter(Boolean).join(" · "))}</small>${h?`<small class="why">${esc(h)}</small>`:why?`<small class="why">${esc(why)}</small>`:""}</span><span class="end">${stars(d.rating)}${tag(AGAIN,d.again)}</span></button>`}
 function vrow(v){const d=doc(v.doctorId);if(!d)return"";const t=v.date&&asDate(v.date);return`<button class="li" data-a="go" data-id="d-${d.id}"><span class="date">${t?`<b>${t.getDate()}</b>${t.toLocaleDateString("el-GR",{month:"short"})}<br><small>${t.getFullYear()}</small>`:"?"}</span><span class="gro"><b>${esc(d.name)}</b><br><small>${esc([v.time,d.spec,v.reason].filter(Boolean).join(", "))}</small>${isNext(v)?"":`<br>${tag(HELP,v.helped)}`}</span></button>`}
 function pageVisits(){
  const a=S.v.filter(v=>doc(v.doctorId)).sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time)),nx=a.filter(isNext).reverse(),old=a.filter(v=>!isNext(v));
@@ -309,10 +332,13 @@ function listMeds(){
 function pageDoctor(d){
  const vs=visits(d.id),q=encodeURIComponent([d.address,d.area,d.city].filter(Boolean).join(", ")),tel=n=>`<a href="tel:${esc(n.replace(/[^\d+]/g,""))}">${esc(n)}</a>`,cost=vs.reduce((s,v)=>s+(+v.cost||0),0);
  const kv=[d.phone&&["phone",tel(d.phone)+(d.phone2?" ή "+tel(d.phone2):"")],(d.address||d.city)&&["map",`<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${esc([d.address,d.area,d.city].filter(Boolean).join(", "))}</a>`],d.hours&&["clock",esc(d.hours)],d.email&&["mail",`<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>`],d.from&&["chat","Μου τον/την σύστησε: "+esc(d.from)]].filter(Boolean);
- return`<div class="row sp" style="margin-bottom:12px"><a class="btn" href="#doctors">Πίσω</a><span class="row"><button data-a="editdoc" data-id="${d.id}">${I("pen")}Αλλαγή</button></span></div>
- <section class="card" style="background:var(--p${hue(d)})"><div class="hero">${face(d,1)}<div><h1 style="overflow-wrap:anywhere">${esc(d.name)}</h1><p>${esc(d.spec)}</p>${hearts(d.rating)} ${tag(AGAIN,d.again)}</div></div><div class="kv">${kv.map(([i,h])=>`<div>${I(i)}<span>${h}</span></div>`).join("")}</div>${d.comments?`<p style="white-space:pre-wrap;overflow-wrap:anywhere;border-top:2px dashed color-mix(in srgb,var(--ink) 18%,transparent);padding-top:10px;margin-top:12px">${esc(d.comments)}</p>`:""}</section>
- <div class="row sp" style="margin:20px 0 10px"><span><h2>Ραντεβού</h2>${vs.length?`<small>${vs.length===1?"1 ραντεβού":vs.length+" ραντεβού"}${cost?", "+cost.toLocaleString("el-GR")+" € συνολικά":""}</small>`:""}</span><button class="pri" data-a="newvisit" data-id="${d.id}">${I("plus")}Ραντεβού</button></div>
- ${vs.map(v=>`<article class="card visit"><div class="row sp"><span class="gro"><h3>${nice(v.date)}${v.time?", "+esc(v.time):""}</h3>${v.reason?esc(v.reason):""}</span><button data-a="editvisit" data-id="${v.id}" aria-label="Αλλαγή ραντεβού">${I("pen")}</button></div><p>${isNext(v)?'<span class="tag">Έρχεται</span>':tag(HELP,v.helped)} ${v.cost?`<small>${(+v.cost).toLocaleString("el-GR")} €</small>`:""}</p><dl>${[["Τι έγινε",v.what],["Διάγνωση",v.diag],["Εξετάσεις και οδηγίες",v.advice]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>${v.meds.length?`<ul class="pills">${v.meds.map(m=>`<li><b>${esc(m.name)}</b>${m.dose?", "+esc(m.dose):""} ${tag(HELP,m.helped)}${m.notes?`<br><small>${esc(m.notes)}</small>`:""}</li>`).join("")}</ul>`:""}</article>`).join("")||`<div class="card empty">${mochi(0)}<p>Τι έγινε την τελευταία φορά που πήγες;</p></div>`}`;
+ return`<div class="row sp"><a class="btn bare" href="#doctors">${I("back")}Γιατροί</a><button class="bare" data-a="editdoc" data-id="${d.id}">${I("pen")}Αλλαγή</button></div>
+ <section class="dh" style="--bgc:var(--p${hue(d)})">${face(d,1)}<div class="gro"><h1>${esc(d.name)}</h1><p>${esc(d.spec)}</p>${stars(d.rating,1)||`<button class="bare" data-a="editdoc" data-id="${d.id}">Βάλε αστεράκια</button>`}<div>${tag(AGAIN,d.again)}</div></div></section>
+ <div class="cols2"><div><section class="sec"><h2>Γιατί πήγα</h2><textarea class="ln" data-dk="why" data-id="${d.id}" aria-label="Γιατί πήγα" placeholder="Π.χ. πόνοι στο στομάχι, ετήσιος έλεγχος">${esc(d.why)}</textarea></section>
+ <section class="sec"><h2>Η γνώμη μου</h2><textarea class="ln" data-dk="comments" data-id="${d.id}" aria-label="Η γνώμη μου" placeholder="Πώς σου φάνηκε; Σε άκουσε;">${esc(d.comments)}</textarea></section>
+ ${kv.length?`<section class="sec"><h2>Στοιχεία</h2><div class="kv">${kv.map(([i,h])=>`<div>${I(i)}<span>${h}</span></div>`).join("")}</div></section>`:""}</div><div>
+ <div class="row sp" style="margin:4px 0 10px"><span><h2>Ραντεβού</h2>${vs.length?`<small>${vs.length===1?"1 ραντεβού":vs.length+" ραντεβού"}${cost?", "+cost.toLocaleString("el-GR")+" € συνολικά":""}</small>`:""}</span><button class="pri" data-a="newvisit" data-id="${d.id}">${I("plus")}Ραντεβού</button></div>
+ ${vs.map(v=>`<article class="card visit"><div class="row sp"><span class="gro"><h3>${nice(v.date)}${v.time?", "+esc(v.time):""}</h3>${v.reason?esc(v.reason):""}</span><button data-a="editvisit" data-id="${v.id}" aria-label="Αλλαγή ραντεβού">${I("pen")}</button></div><p>${isNext(v)?'<span class="tag">Έρχεται</span>':tag(HELP,v.helped)} ${v.cost?`<small>${(+v.cost).toLocaleString("el-GR")} €</small>`:""}</p><dl>${[["Τι έγινε",v.what],["Διάγνωση",v.diag],["Εξετάσεις και οδηγίες",v.advice]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>${v.meds.length?`<ul class="pills">${v.meds.map(m=>`<li><b>${esc(m.name)}</b>${m.dose?", "+esc(m.dose):""} ${tag(HELP,m.helped)}${m.notes?`<br><small>${esc(m.notes)}</small>`:""}</li>`).join("")}</ul>`:""}</article>`).join("")||`<div class="card empty">${mochi(0)}<p>Τι έγινε την τελευταία φορά που πήγες;</p></div>`}</div></div>`;
 }
 const seg=(a,cur,l)=>`<span class="seg">${l.map(([k,t])=>`<button data-a="${a}" data-id="${k}" class="${cur===k?"on":""}" aria-pressed="${cur===k}">${t}</button>`).join("")}</span>`;
 function pageMe(){const p=S.p,meds=new Set(S.v.flatMap(v=>v.meds.map(m=>norm(m.name).trim()))).size;return`<section class="card phero" style="background:var(--p4);margin-top:6px"><img class="me" src="${myPic()}" alt="Η φωτογραφία μου"><h1>${esc(p.name||"Το προφίλ μου")}</h1><div class="row" style="justify-content:center;margin-top:12px"><button data-a="photo">Αλλαγή φωτογραφίας</button></div>
@@ -322,7 +348,7 @@ ${acctCard()}
 <section class="card"><h2>Εμφάνιση</h2><div class="set"><span>Θέμα</span>${seg("mode",p.mode,[["auto","Αυτόματο"],["light","Φωτεινό"],["dark","Σκούρο"]])}</div>
 <div class="set"><span>Χρώμα</span><div class="cols">${COL.map(([k,c,l])=>`<button class="sw" data-a="theme" data-id="${k}" aria-label="${l}" title="${l}" aria-pressed="${p.theme===k}" style="background:${c}"></button>`).join("")}</div></div>
 <div class="set"><span>Δικό σου χρώμα<small>Το ακολουθεί όλη η εφαρμογή</small></span><input type="color" id="pown" aria-label="Δικό σου χρώμα" value="${hex(p.own)?p.own:"#ff9ec9"}"></div>
-<div class="set"><span>Μέγεθος</span>${seg("size",p.big?"l":"m",[["m","Κανονικό"],["l","Μεγάλο"]])}</div><div class="set"><span>Καρδούλες και κίνηση</span>${seg("fx",p.fx?"on":"off",[["on","Ναι"],["off","Όχι"]])}</div></section>
+<div class="set"><span>Μέγεθος</span>${seg("size",p.big?"l":"m",[["m","Κανονικό"],["l","Μεγάλο"]])}</div><div class="set"><span>Αστεράκια και κίνηση</span>${seg("fx",p.fx?"on":"off",[["on","Ναι"],["off","Όχι"]])}</div></section>
 <section class="card"><h2>Τα δεδομένα μου</h2><div class="set"><span>Ποιος τα βλέπει<small>${me?"Μόνο εσύ, με τον λογαριασμό σου. Φυλάσσονται στο Firebase της Google.":"Μόνο όποιος ανοίγει αυτή τη συσκευή. Δεν έχουν ανέβει πουθενά."}</small></span></div><div class="set"><span>Αντίγραφο ασφαλείας<small>${p.lastBackup?"Τελευταίο: "+nice(p.lastBackup):"Ένα αρχείο με όλα όσα έχεις γράψει"}</small></span><span class="row"><button data-a="export">Κράτα</button><button data-a="import">Φόρτωσε</button></span></div>
 <div class="set"><span>Διαγραφή όλων<small>Γιατροί, ραντεβού και προφίλ. Ο λογαριασμός Spookimochi Creations μένει.</small></span><button style="color:var(--no)" data-a="eraseask">Διαγραφή…</button></div></section>
 <section class="card"><h2>Στο κινητό σου</h2><p>${matchMedia("(display-mode:standalone)").matches?"Είναι ήδη εγκατεστημένη. Τέλεια!":"Android: μενού του Chrome, «Προσθήκη στην αρχική οθόνη». iPhone: στο Safari, Κοινοποίηση και «Προσθήκη στην οθόνη Αφετηρίας»."}</p>${inst?'<button class="pri" data-a="install">Εγκατάσταση</button>':""}</section><p class="mut" style="text-align:center">© 2027 Spookimochi Creations · Mochi Doctors</p>`}
@@ -338,25 +364,25 @@ const setDraft=d=>{try{d?localStorage.setItem(DK,JSON.stringify(d)):localStorage
 const inp=(k,l,a="",v=F.o[k])=>`<label class="f">${l}<input id="f-${k}" data-k="${k}" value="${esc(v)}" ${a}></label>`;
 const area=(k,l,ph="")=>`<label class="f">${l}<textarea id="f-${k}" data-k="${k}" placeholder="${ph}">${esc(F.o[k])}</textarea></label>`;
 const opts=(k,l,m)=>`<fieldset><legend>${l}</legend><div class="opts">${Object.entries(m).map(([v,t])=>`<label class="opt"><input type="radio" name="f-${k}" data-k="${k}" value="${v}"${F.o[k]===v?" checked":""}><span>${t}</span></label>`).join("")}</div></fieldset>`;
-const newDoc=()=>({id:uid(),kind:"doctor",name:"",spec:"",phone:"",phone2:"",address:"",area:"",city:"",hours:"",email:"",from:"",rating:0,again:"",comments:"",created:Date.now()});
+const newDoc=()=>({id:uid(),kind:"doctor",name:"",why:"",spec:"",phone:"",phone2:"",address:"",area:"",city:"",hours:"",email:"",from:"",rating:0,again:"",comments:"",created:Date.now()});
 const newVisit=id=>({id:uid(),kind:"visit",doctorId:id||"",date:day(),time:"",reason:"",what:"",diag:"",advice:"",helped:"",cost:"",meds:[],created:Date.now()});
 const newMed=()=>({name:"",dose:"",helped:"",notes:""});
 function form(kind,o,isNew){F={kind,o:structuredClone(o),isNew,dirty:false};drawForm();const d=$("#dlg");if(!d.open)d.showModal();d.scrollTop=0}
 function drawForm(){const v=F.kind==="visit";
- $("#dlg").innerHTML=`<form class="dlg" novalidate><h1 id="dt">${v?(F.isNew?"Νέο ραντεβού":"Ραντεβού"):(F.isNew?"Νέος γιατρός":"Στοιχεία γιατρού")}</h1>${v?`
+ $("#dlg").innerHTML=`<form class="dlg" novalidate><div class="fh"><button type="button" class="bare" data-a="closeform" aria-label="Πίσω">${I("back")}</button><h1 id="dt">${v?(F.isNew?"Νέο ραντεβού":"Ραντεβού"):(F.isNew?"Νέος γιατρός":"Στοιχεία γιατρού")}</h1><button class="pri">Αποθήκευση</button></div><p class="warn" id="ferr" role="alert"></p>${v?`
  <label class="f">Γιατρός<select id="f-doctorId" data-k="doctorId"><option value="">Διάλεξε…</option>${[...S.d].sort((a,b)=>a.name.localeCompare(b.name,"el")).map(d=>`<option value="${d.id}"${d.id===F.o.doctorId?" selected":""}>${esc(d.name)}${d.spec?" ("+esc(d.spec)+")":""}</option>`).join("")}</select></label>
  <div class="two">${inp("date","Ημερομηνία",'type="date"')}${inp("time","Ώρα (αν θες)",'type="time"')}</div>
  ${inp("reason","Γιατί πήγα","placeholder='Π.χ. πονόλαιμος, έλεγχος'")}${area("what","Τι έγινε στην εξέταση","Τι σου είπε, τι σου έκανε, πώς σου φέρθηκε")}${area("diag","Διάγνωση")}${area("advice","Εξετάσεις και οδηγίες","Τι πρέπει να κάνω, πότε να ξαναπάω")}
  <h2 style="margin-top:20px">Φάρμακα που μου έδωσε</h2><div id="meds"></div><button type="button" data-a="addmed">${I("plus")}Φάρμακο</button>
  ${opts("helped","Με βοήθησε αυτό το ραντεβού;",HELP)}${inp("cost","Κόστος σε €",'inputmode="decimal"')}`:`
- ${inp("name","Ονοματεπώνυμο",'autocomplete="off"')}${inp("spec","Ειδικότητα",'list="specs" autocomplete="off"')}
+ <section class="sec"><div class="two">${inp("name","Ονοματεπώνυμο",'autocomplete="off"')}${inp("spec","Ειδικότητα",'list="specs" autocomplete="off"')}</div>${area("why","Γιατί πήγα","Π.χ. πόνοι στο στομάχι, ετήσιος έλεγχος")}</section><section class="sec"><h2>Πώς μου φάνηκε</h2>
  <fieldset><legend>Η βαθμολογία μου</legend><div class="rate" id="rate"></div></fieldset>${opts("again","Θα ξαναπήγαινα;",{yes:"Ναι",some:"Ίσως",no:"Όχι"})}
- ${area("comments","Σχόλια","Πώς σου φάνηκε; Σε άκουσε; Περίμενες πολύ;")}
- <div class="two">${inp("phone","Τηλέφωνο",'type="tel" autocomplete="off"')}${inp("phone2","Δεύτερο τηλέφωνο",'type="tel" autocomplete="off"')}${inp("address","Διεύθυνση",'autocomplete="off"')}${inp("area","Περιοχή",'autocomplete="off"')}${inp("city","Πόλη",'list="cities" autocomplete="off"')}${inp("hours","Ωράριο")}${inp("email","Email",'type="email" autocomplete="off"')}${inp("from","Ποιος μου τον/την σύστησε",'autocomplete="off"')}</div>`}
+ ${area("comments","Σχόλια","Πώς σου φάνηκε; Σε άκουσε; Περίμενες πολύ;")}</section><section class="sec"><h2>Επικοινωνία</h2>
+ <div class="two">${inp("phone","Τηλέφωνο",'type="tel" autocomplete="off"')}${inp("phone2","Δεύτερο τηλέφωνο",'type="tel" autocomplete="off"')}${inp("address","Διεύθυνση",'autocomplete="off"')}${inp("area","Περιοχή",'autocomplete="off"')}${inp("city","Πόλη",'list="cities" autocomplete="off"')}${inp("hours","Ωράριο")}${inp("email","Email",'type="email" autocomplete="off"')}${inp("from","Ποιος μου τον/την σύστησε",'autocomplete="off"')}</div></section>`}
  ${F.isNew?"":`<p style="margin-top:18px"><button type="button" class="bare" style="color:var(--no)" data-a="remove">${v?"Διαγραφή ραντεβού":"Διαγραφή γιατρού και των ραντεβού του"}</button></p>`}
- <p class="warn" id="ferr" role="alert"></p><div class="foot"><button type="button" data-a="closeform">Κλείσιμο</button><button class="pri">Αποθήκευση</button></div></form>`;
+</form>`;
  if(v)drawMeds();else drawRate()}
-function drawRate(){$("#rate").innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-a="rate" data-id="${i}" aria-label="${i} στα 5" aria-pressed="${F.o.rating===i}">${svg(HEART,i<=F.o.rating?"":"o")}</button>`).join("")+`<b>${["","Ποτέ ξανά","Μέτρια","Καλά","Πολύ καλά","Τέλεια!"][F.o.rating]}</b>`}
+function drawRate(){$("#rate").innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-a="rate" data-id="${i}" aria-label="${i} αστεράκια" aria-pressed="${F.o.rating===i}">${star(i<=F.o.rating,1)}</button>`).join("")+`<b>${["","Ποτέ ξανά","Μέτρια","Καλά","Πολύ καλά","Τέλεια!"][F.o.rating]}</b>`}
 function drawMeds(){$("#meds").innerHTML=F.o.meds.map((m,i)=>`<div class="med"><div class="two"><label class="f" style="margin-top:0">Όνομα<input id="m-${i}-name" data-m="${i}" data-k="name" list="mednames" autocomplete="off" value="${esc(m.name)}"></label><label class="f" style="margin-top:0">Πώς το παίρνω<input id="m-${i}-dose" data-m="${i}" data-k="dose" placeholder="Π.χ. 1 το πρωί, 7 μέρες" value="${esc(m.dose)}"></label></div><p class="warn" id="mw-${i}">${esc(medWarn(m))}</p><div class="two"><label class="f" style="margin-top:0">Βοήθησε;<select id="m-${i}-helped" data-m="${i}" data-k="helped"><option value="">Διάλεξε…</option>${Object.entries(HELP).map(([k,l])=>`<option value="${k}"${m.helped===k?" selected":""}>${l}</option>`).join("")}</select></label><label class="f" style="margin-top:0">Σημειώσεις<input id="m-${i}-notes" data-m="${i}" data-k="notes" placeholder="Π.χ. με ζάλισε" value="${esc(m.notes)}"></label></div><button type="button" class="bare" data-a="delmed" data-id="${i}">Αφαίρεση</button></div>`).join("")}
 function medWarn(m){const n=norm(m.name).trim();if(n.length<3)return"";const b=S.v.filter(v=>v.id!==F.o.id).flatMap(v=>v.meds.map(x=>({x,v}))).filter(({x})=>norm(x.name).trim()===n&&(x.helped==="no"||x.notes)).sort((a,b)=>b.v.date.localeCompare(a.v.date))[0];return b?`Το είχες ξαναπάρει (${nice(b.v.date)}): ${[HELP[b.x.helped],b.x.notes].filter(Boolean).join(", ")}`:""}
 const touch_=()=>{F.dirty=true;setDraft({kind:F.kind,o:F.o,isNew:F.isNew})};
@@ -396,7 +422,7 @@ async function merge(j){
 let inst=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e;if(route()==="me")render()});
 const A={
  photo:photoForm,av:i=>setPhoto(avUrl(AVS[+i])),ownphoto:()=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=()=>i.files[0]&&setPhoto(URL.createObjectURL(i.files[0]));i.click()},
- google1:()=>{A.login();A.google()},switch:async()=>{try{await signOut();A.login()}catch(e){fail(e)}},newpass:async()=>{try{await FB.Au.sendPasswordResetEmail(FB.auth,me.email);toast("Σου έστειλα email για νέο κωδικό")}catch(e){toast(AE[e.code]||"Δεν στάλθηκε. Δοκίμασε ξανά.")}},
+ google1:()=>{A.login();A.google()},switch:async()=>{try{if(await signOut()!==false)A.login()}catch(e){fail(e)}},newpass:async()=>{try{await FB.Au.sendPasswordResetEmail(FB.auth,me.email);toast("Σου έστειλα email για νέο κωδικό")}catch(e){toast(AE[e.code]||"Δεν στάλθηκε. Δοκίμασε ξανά.")}},
  eraseask:eraseForm,erase:async()=>{if(norm($("#erin").value).trim()!=="διαγραφη"){$("#erin").focus();return}try{const ids=(await all()).map(x=>x.id);await del(ids);S.d=[];S.v=[];S.p={...S.p,name:"",health:"",photo:"",lastBackup:"",trips:true};setDraft(null);$("#adlg").close();location.hash="doctors";render();toast("Σβήστηκαν όλα")}catch(e){fail(e)}}, login:()=>{anew=false;acctForm();$("#adlg").showModal();fbStart().catch(()=>{})},aclose:()=>$("#adlg").close(),anew:()=>{anew=!anew;acctForm()},signout:()=>signOut().catch(fail),
  google:async()=>{if(await auth(async(Au,a)=>{const p=new Au.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});try{await Au.signInWithPopup(a,p)}catch(e){if(e.code!=="auth/popup-blocked"&&e.code!=="auth/operation-not-supported-in-this-environment")throw e;LS.set("md-acct","wait");await Au.signInWithRedirect(a,p)}}))inside()},
  forgot:async()=>{const m=$("#amail").value.trim();if(!m){$("#aerr").textContent="Γράψε πρώτα το email σου.";return}if(await auth((Au,a)=>Au.sendPasswordResetEmail(a,m)))$("#aerr").textContent="Αν υπάρχει λογαριασμός, σου έστειλα email για νέο κωδικό."},
@@ -407,20 +433,25 @@ const A={
  resume:()=>{const d=getDraft();if(!d)return;form(d.kind,d.o,d.isNew);F.dirty=true},dropdraft:()=>{const d=getDraft();setDraft(null);render();toast("Το πέταξα","Αναίρεση",()=>{setDraft(d);render()})},
  rate:n=>{F.o.rating=F.o.rating===+n?0:+n;touch_();drawRate();$(`#rate [data-id="${n}"]`).focus()},
  addmed:()=>{F.o.meds.push(newMed());touch_();drawMeds();$(`#m-${F.o.meds.length-1}-name`).focus()},delmed:i=>{F.o.meds.splice(+i,1);touch_();drawMeds()},
- spec:s=>{Q.spec=s;const x=$(".chips").scrollLeft;render();$(".chips").scrollLeft=x},
+ by:k=>{Q.by=k;render()},
  pal:()=>{const p=$(".pal");p.classList.remove("hop");void p.offsetWidth;p.classList.add("hop");$("#say").textContent=SAY[Math.floor(Math.random()*SAY.length)]},
  theme:k=>{const x=$(".cols").scrollLeft;S.p.theme=k;look();savePrefs();render();$(".cols").scrollLeft=x},mode:k=>{S.p.mode=k;look();savePrefs();render()},size:k=>{S.p.big=k==="l";look();savePrefs();render()},fx:k=>{S.p.fx=k==="on";look();savePrefs();render()},
  export:doExport,import:doImport,install:async()=>{inst.prompt();await inst.userChoice;inst=null;render()}
 };
+document.addEventListener("toggle",e=>{const g=e.target.dataset?.g;if(g&&!Q.q)Q.shut[e.target.open?"delete":"add"](g)},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;if(e.clientX)burst(e.clientX,e.clientY);A[b.dataset.a](b.dataset.id)});
+const grow=t=>{t.style.height="auto";t.style.height=Math.max(62,t.scrollHeight)+"px"};
+/* the notes on a doctor's page save themselves */
+let nt,note=null;const saveNote=()=>{clearTimeout(nt);if(!note)return;const d=note;note=null;put(d).catch(fail)};
 let pt;document.addEventListener("input",e=>{const t=e.target,k=t.dataset.k;
+ if(t.dataset.dk){const d=doc(t.dataset.id);if(!d)return;d[t.dataset.dk]=t.value;grow(t);if(note&&note!==d)saveNote();note=d;clearTimeout(nt);nt=setTimeout(saveNote,600);return}
  if(F&&k&&$("#dlg").open){if(t.dataset.m){const m=F.o.meds[+t.dataset.m];m[k]=t.value;if(k==="name")$("#mw-"+t.dataset.m).textContent=medWarn(m)}else F.o[k]=t.value;touch_();return}
- if(t.id==="q"){Q.q=t.value;listDoctors()}else if(t.id==="sort"){Q.sort=t.value;listDoctors()}else if(t.id==="mq"){Q.mq=t.value;listMeds()}
+ if(t.id==="q"){Q.q=t.value;listDoctors()}else if(t.id==="mq"){Q.mq=t.value;listMeds()}
  else if(t.id==="pown"){S.p.own=t.value;S.p.theme="own";look();document.querySelectorAll(".sw").forEach(b=>b.setAttribute("aria-pressed","false"));clearTimeout(pt);pt=setTimeout(savePrefs,300)}
  else if(t.id==="pname"||t.id==="phealth"){S.p[t.id.slice(1)]=t.value;clearTimeout(pt);pt=setTimeout(savePrefs,300)}});
-addEventListener("pagehide",()=>{if(pt&&idb)savePrefs()});
+addEventListener("pagehide",()=>{if(!idb)return;saveNote();if(pt)savePrefs()});
 addEventListener("hashchange",()=>{for(const d of document.querySelectorAll("dialog[open]"))d.close();render();scrollTo(0,0)});
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&idb&&!document.querySelector("dialog[open]")&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))load().then(render)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&idb)saveNote();if(!document.hidden&&idb&&!document.querySelector("dialog[open]")&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))load().then(render)});
 
 /* ---------- start ---------- */
 look();
