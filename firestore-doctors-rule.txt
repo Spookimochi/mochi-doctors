@@ -1,0 +1,8 @@
+    // Mochi Doctors: each person's own doctors and visits. Nobody else can read or change them.
+    match /doctors/{uid}/items/{id} {
+      allow read, delete: if signedIn() && me() == uid;
+      allow create, update: if signedIn() && me() == uid
+        && request.resource.data.id == id
+        && request.resource.data.kind in ['doctor', 'visit', 'prefs', 'gone']
+        && request.resource.data.upd is number;
+    }
