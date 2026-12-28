@@ -110,6 +110,9 @@ textarea.ln:not(#x){border:0;border-radius:0;padding:0 2px;min-height:60px;resiz
 .avg{display:block}.vr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.vr:empty{display:none}.vr .hs svg{width:17px;height:17px}.visit .hs.cu svg{width:25px;height:25px}
 .mini{min-height:44px;width:44px;padding:0;flex:none}.mini svg{width:18px;height:18px}.hasmini{position:relative;padding-right:46px!important;min-height:44px}.hasmini>.mini{position:absolute;right:0;top:0}.vl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:4px 0 0}.vl .mini{margin-left:auto}.dh{position:relative}.dh>.mini{align-self:flex-start;margin:-6px -8px 0 0}.sec .row .mini{margin:-8px -8px -8px 0}.visit dl{margin-top:0!important}
 .how{white-space:pre-wrap;margin:3px 0}.tag.days{background:var(--card)}
+#dlg.pop{inset:0;margin:auto;width:min(460px,calc(100% - 28px));height:fit-content;max-height:min(84dvh,720px);border:2px solid var(--line);border-radius:26px;background:var(--card);box-shadow:0 18px 50px #0007;animation:pop .22s ease-out}#dlg.pop::backdrop{background:#1a10228c;backdrop-filter:blur(3px)}
+#dlg.pop .dlg{padding:0 16px 16px}#dlg.pop .fh{background:var(--card);padding:10px 0 6px}#dlg.pop .fh h1{font-size:18px}#dlg.pop .sec{border:0;background:none;padding:0;margin:0}#dlg.pop .med{margin:8px 0 0}#dlg.pop .mut{margin:0 0 4px}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
 .calm *{animation:none!important}.calm .sky svg{display:none}
 </style></head><body>
 <div class="sky" id="sky" aria-hidden="true"></div>
@@ -156,7 +159,7 @@ map:'<path d="M16 29C9 20 6 16 6 12a10 10 0 0 1 20 0c0 4-3 8-10 17z" fill="#ff9e
 clock:'<circle cx="16" cy="16" r="12" fill="#fff2d4"/><path d="M16 9v7l5 3"/>',
 mail:'<rect x="3" y="7" width="26" height="19" rx="4" fill="#cfe4ff"/><path d="M4 10l12 8 12-8"/>',
 cal:'<rect x="4" y="6" width="24" height="22" rx="5" fill="#fff"/><path d="M4 13h24M11 3v6M21 3v6"/><path d="M16 25c-5-3-5-7-2-7 1 0 2 1 2 2 0-1 1-2 2-2 3 0 3 4-2 7z" fill="#ff7fb0"/>',
-plus:'<path d="M16 6v20M6 16h20" stroke-width="4"/>',back:'<path d="M20 6L10 16l10 10" stroke-width="4"/>',pen:'<path d="M6 26l2-7L22 5l5 5-14 14z" fill="#ffe58a"/>'
+plus:'<path d="M16 6v20M6 16h20" stroke-width="4"/>',x:'<path d="M8 8l16 16M24 8L8 24" stroke-width="4"/>',back:'<path d="M20 6L10 16l10 10" stroke-width="4"/>',pen:'<path d="M6 26l2-7L22 5l5 5-14 14z" fill="#ffe58a"/>'
 };
 const I=(n,c)=>svg(P[n]||P.steth,c);
 const BLOB="M14 68c0-22 16-38 36-38s36 16 36 38c0 11-8 17-19 17H33c-11 0-19-6-19-17z";
@@ -390,12 +393,12 @@ const newMed=()=>({name:"",dose:"",days:"",helped:"",notes:""});
 /* part: only that section of the form; mi: which medicine. The rest of the entry stays as it is. */
 const PART={rate:T("My rating"),contact:T("Details"),med:T("Medicine"),vrate:T("How was this visit?"),notes:T("What happened")};
 const mini=(a,id,l)=>`<button class="bare mini" data-a="${a}" data-id="${id}" aria-label="${l}">${I("pen")}</button>`;
-function form(kind,o,isNew,part="",mi=-1){F={kind,o:structuredClone(o),isNew,part,mi,dirty:false};drawForm();const d=$("#dlg");if(!d.open)d.showModal();d.scrollTop=0}
+function form(kind,o,isNew,part="",mi=-1){F={kind,o:structuredClone(o),isNew,part,mi,dirty:false};drawForm();const d=$("#dlg");d.classList.toggle("pop",!!part);if(!d.open)d.showModal();d.scrollTop=0}
 function drawForm(){const v=F.kind==="visit",part=F.part;
  const rateV=()=>`<fieldset><legend>${T("How was this visit?")}</legend><div class="rate" id="rate"></div></fieldset>${opts("helped",T("Did this visit help?"),HELP)}`,rateD=()=>`<fieldset><legend>${T("Overall rating")}</legend><div class="rate" id="rate"></div></fieldset>${opts("again",T("Would I go again?"),{yes:T("Yes"),some:T("Maybe"),no:T("No")})}`,
  notes=()=>`${area("what",T("What happened"),T("What they said, what they did, how they treated you"))}${area("diag",T("Diagnosis"))}${area("advice",T("Tests and advice"),T("What to do next, when to go back"))}`,
  contact=()=>`<div class="two">${inp("phone",T("Phone"),'type="tel" autocomplete="off"')}${inp("phone2",T("Second phone"),'type="tel" autocomplete="off"')}${inp("address",T("Address"),'autocomplete="off"')}${inp("area",T("Area"),'autocomplete="off"')}${inp("city",T("City"),'list="cities" autocomplete="off"')}${inp("hours",T("Opening hours"))}${inp("email","Email",'type="email" autocomplete="off"')}${inp("from",T("Who recommended them"),'autocomplete="off"')}</div>`;
- if(part){$("#dlg").innerHTML=`<form class="dlg" novalidate><div class="fh"><button type="button" class="bare" data-a="closeform" aria-label="${T("Back")}">${I("back")}</button><h1 id="dt">${PART[part]}</h1><button class="pri">${T("Save")}</button></div><p class="mut">${esc(v?doc(F.o.doctorId)?.name:F.o.name)}${v&&!F.isNew?", "+nice(F.o.date):""}</p><p class="warn" id="ferr" role="alert"></p>${part==="med"?`${F.isNew?inp("date",T("When I got it"),'type="date"'):""}<div id="meds"></div>`:`<section class="sec">${{rate:rateD,vrate:rateV,notes,contact}[part]()}</section>`}</form>`;
+ if(part){$("#dlg").innerHTML=`<form class="dlg" novalidate><div class="fh"><button type="button" class="bare" data-a="closeform" aria-label="${T("Close")}">${I("x")}</button><h1 id="dt">${PART[part]}</h1><button class="pri">${T("Save")}</button></div><p class="mut">${esc(v?doc(F.o.doctorId)?.name:F.o.name)}${v&&!F.isNew?", "+nice(F.o.date):""}</p><p class="warn" id="ferr" role="alert"></p>${part==="med"?`${F.isNew?inp("date",T("When I got it"),'type="date"'):""}<div id="meds"></div>`:`<section class="sec">${{rate:rateD,vrate:rateV,notes,contact}[part]()}</section>`}</form>`;
   if(part==="med")drawMeds();if($("#rate"))drawRate();return}
  $("#dlg").innerHTML=`<form class="dlg" novalidate><div class="fh"><button type="button" class="bare" data-a="closeform" aria-label="${T("Back")}">${I("back")}</button><h1 id="dt">${v?(F.isNew?T("New visit"):T("Visit")):(F.isNew?T("New doctor"):T("Doctor details"))}</h1><button class="pri">${T("Save")}</button></div><p class="warn" id="ferr" role="alert"></p>${v?`
  <label class="f">${T("Doctor")}<select id="f-doctorId" data-k="doctorId"><option value="">${T("Choose…")}</option>${[...S.d].sort((a,b)=>a.name.localeCompare(b.name,"el")).map(d=>`<option value="${d.id}"${d.id===F.o.doctorId?" selected":""}>${esc(d.name)}${d.spec?" ("+esc(d.spec)+")":""}</option>`).join("")}</select></label>
@@ -428,6 +431,8 @@ async function removeForm(){const o=F.o,gone=F.kind==="visit"?[S.v.find(v=>v.id=
  try{await del(gone.map(x=>x.id))}catch(e){fail(e);return}
  const ids=new Set(gone.map(x=>x.id));S.d=S.d.filter(x=>!ids.has(x.id));S.v=S.v.filter(x=>!ids.has(x.id));setDraft(null);F.dirty=false;$("#dlg").close();if(F.kind==="doctor")location.hash="doctors";render();
  toast(T("Deleted"),T("Undo"),async()=>{try{await put(...gone);await load();render()}catch(e){fail(e)}})}
+/* a tap outside the little window closes it; what was typed is kept as a draft */
+$("#dlg").addEventListener("pointerdown",e=>{const d=$("#dlg");if(e.target!==d||!d.classList.contains("pop"))return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()});
 $("#dlg").addEventListener("close",()=>{if(F?.dirty)toast(T("Kept as a draft"));render()});
 $("#adlg").addEventListener("submit",async e=>{e.preventDefault();const m=$("#amail").value.trim(),p=$("#apass").value;if(await auth((Au,a)=>anew?Au.createUserWithEmailAndPassword(a,m,p):Au.signInWithEmailAndPassword(a,m,p)))inside()});
 $("#adlg").addEventListener("close",()=>{$("#adlg").innerHTML="";render()});
