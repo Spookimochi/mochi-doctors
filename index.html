@@ -338,7 +338,7 @@ const HELP={yes:T("Helped"),some:T("Helped a little"),no:T("Didn't help"),unk:T(
 const AGAIN={yes:T("Would go again"),some:T("Maybe again"),no:T("Not again")};
 /* how comfortable a visit felt: five hearts, apart from the stars. The first version had three, kept as "comfort" */
 const noonOut=m=>{if(!m||typeof m!=="object")return;const l=slotsRaw(m);if(l.includes("n")&&l.includes("a"))return;const to=s=>[...new Set(s.replace(/n/g,"a"))].join("");
- if(typeof m.when==="string")m.when=to(m.when);if(m.first==="n")m.first="a";for(const d in m.took||{})if(typeof m.took[d]==="string"&&m.took[d].includes("n"))m.took={...m.took,[d]:to(m.took[d])};
+ if(typeof m.when==="string")m.when=to(m.when);if(l.includes("n")&&m.first==="a")m.first="e";if(m.first==="n")m.first="a";for(const d in m.took||{})if(typeof m.took[d]==="string"&&m.took[d].includes("n"))m.took={...m.took,[d]:to(m.took[d])};
  for(const d in m.at||{})if(m.at[d]?.n){const{n,...o}=m.at[d];m.at={...m.at,[d]:{a:n,...o}}}};
 const ease=v=>{if(Array.isArray(v.meds))v.meds.forEach(noonOut);if(v.comfort&&!v.ease)v.ease=[0,1,3,5][v.comfort]||0;delete v.comfort;return v};
 const CMF=["",T("Not at all"),T("Not very"),T("It was okay"),T("Comfortable"),T("Very comfortable")],heart=on=>svg(HEART,on?"":"hoff"),hearts=n=>`<span class="hs hh" role="img" aria-label="${n}${T(" of 5 hearts")}">${[1,2,3,4,5].map(i=>heart(i<=n)).join("")}</span>`;
@@ -625,7 +625,8 @@ function course(m,v){
  return{start,n,step:/παρα μερα|every other day/.test(t)?2:/(φορα|once).{0,12}(εβδομαδ|week)/.test(t)?7:1}}
 const ORD="mnaez",addDays=(k,n)=>{const d=asDate(k);d.setDate(d.getDate()+n);return day(d)};
 /* which dose comes first: chosen by the person, or the next one after the time of the visit */
-const firstOf=(m,v)=>{if(m.first)return m.first;const h=parseInt(v.time);return(m.from||v.date)!==v.date||!(h>=0)||h<11?"m":h<15&&slots(m).includes("n")?"n":h<18?"a":h<22?"e":"z"};
+/* after a visit at 15:00 or later the midday-afternoon dose has gone by, so the first one is in the evening */
+const firstOf=(m,v)=>{if(m.first)return m.first;const h=parseInt(v.time),n=slots(m).includes("n");return(m.from||v.date)!==v.date||!(h>=0)||h<11?"m":h<15&&n?"n":h<(n?18:15)?"a":h<22?"e":"z"};
 /* starting in the evening leaves out that day's earlier doses; they are taken on one more day at the end, so none is lost */
 function plan(m,v){
  const c=course(m,v);if(!c)return null;const l=slots(m),f=ORD.indexOf(firstOf(m,v)),pos=s=>/\d/.test(s)?(l.length===1?3:(s-1)/(l.length-1)*3):ORD.indexOf(s),late=l.filter(s=>pos(s)>=f),early=l.filter(s=>pos(s)<f);
