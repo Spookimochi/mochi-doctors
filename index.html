@@ -829,7 +829,7 @@ const ENDS={m:13*60,n:18*60,a:20*60},clockT=n=>hhmm(n%1440);
 function doseDue(k,x){
  if(k!==day())return null;const n=nowMin(),r=foodRule(x.m,x.s),mk={m:"m",n:"n",a:slots(x.m).includes("n")?"":"n",e:"e"}[partS(x.s)],ate=mk?mealOf(k,mk):"",t=ate&&ate!=="-"?mins(ate):null;
  /* ticked, but it wanted food first: cross until the meal is ticked too */
- if(x.on&&r?.k==="w"&&mk&&!ate&&x.at&&n-mins(x.at)<=30)return{late:false,now:1,t:T("Tick your meal too")};
+ if(x.on&&r?.k==="w"&&mk&&!ate&&x.at&&n-mins(x.at)<5)return{late:false,now:1,t:T("Tick your meal too")};
  if(x.on)return!r||r.k==="b"||!mk?null:!ate?{late:true,mad:1,t:T("YOU SHOULD HAVE EATEN FIRST!")}:t!==null&&x.at&&t>mins(x.at)+(r.k==="w"?30:0)?{late:true,mad:1,t:T("You took it before eating, at ")+x.at}:null;
  if(r&&ate){if(r.k==="b")return{late:true,mad:1,t:T("You've already eaten, it was for before!")};
   if(r.k==="w"&&!isH(x.s))return t!==null&&n>=t+30?{late:true,t:T("You had to take it with your food")}:{late:false,now:1,t:T("Now, together with your food")};
