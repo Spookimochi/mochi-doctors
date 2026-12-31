@@ -87,7 +87,7 @@ input[type=color]{width:64px!important;padding:4px!important;border-radius:99px!
 #tface{height:84px}#tface svg{height:84px;width:auto;display:block;animation:tbob 2.6s ease-in-out infinite}@keyframes tbob{50%{transform:translateY(-4px) rotate(2deg)}}.calm #tface svg{animation:none}#tpart{background:#ffffffd9;color:#4d2a4a;border-radius:99px;padding:2px 13px 2px 8px;display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:6px}#tpart svg{width:24px;height:24px}
 .tst{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}.tsky[data-p=z] .tst,.tsky[data-p=e] .tst{opacity:1}.tst svg{position:absolute;width:20px;height:20px}.tst svg:nth-child(1){left:9%;top:16%}.tst svg:nth-child(2){right:12%;top:12%;width:24px;height:24px}.tst svg:nth-child(3){right:22%;top:30%;width:14px;height:14px}
 .whls{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:min(250px,100%);border-radius:24px;background:#fffffff0;color:#4d2a4a;padding:0 14px}.tband{position:absolute;left:10px;right:10px;top:50%;height:46px;margin-top:-23px;border-radius:99px;background:#ffd9e8;border:2px solid #ffb3cf}.tcol{position:relative;font-size:26px;line-height:1}
-.whl{position:relative;flex:1;height:184px;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;padding:69px 0;scrollbar-width:none;outline-offset:-4px;border-radius:20px;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}.whl::-webkit-scrollbar{display:none}.whl i{display:grid;place-items:center;height:46px;scroll-snap-align:center;font:500 19px var(--disp);color:#8a6a86;cursor:pointer;user-select:none;-webkit-user-select:none}.whl i.on{background:none;font-size:29px;font-weight:700;color:#4d1536}
+.whl{position:relative;flex:1;height:184px;overflow-y:scroll;touch-action:none;overscroll-behavior:contain;padding:69px 0;scrollbar-width:none;outline-offset:-4px;border-radius:20px;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}.whl::-webkit-scrollbar{display:none}.whl i{display:grid;place-items:center;height:46px;font:500 19px var(--disp);color:#8a6a86;cursor:pointer;user-select:none;-webkit-user-select:none}.whl i.on{background:none;font-size:29px;font-weight:700;color:#4d1536}
 .tchips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:13px}.tchips button{padding:5px 13px;font-size:13px}.tno{display:flex;margin:6px auto 0;font-size:13px}
 .sw{width:48px;height:48px;padding:0;border:4px solid var(--card);outline:2px solid var(--line)}.sw[aria-pressed=true]{outline:4px solid var(--deep);background-clip:border-box}
 #toast{position:fixed;z-index:50;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;align-items:center;gap:8px;color:var(--deep);--hl:var(--bg);text-align:center;text-shadow:2px 0 var(--hl),-2px 0 var(--hl),0 2px var(--hl),0 -2px var(--hl),1.5px 1.5px var(--hl),-1.5px 1.5px var(--hl),1.5px -1.5px var(--hl),-1.5px -1.5px var(--hl),3px 0 1px var(--hl),-3px 0 1px var(--hl),0 3px 1px var(--hl),0 -3px 1px var(--hl),0 0 5px var(--hl),0 0 5px var(--hl),0 0 8px var(--hl),0 0 8px var(--hl),0 0 8px var(--hl),0 0 11px var(--hl),0 0 11px var(--hl),0 0 11px var(--hl);font-size:15px;font-weight:700;line-height:1.3;text-wrap:balance;width:max-content;max-width:calc(100vw - 24px)}#toast.show{animation:tpop .45s cubic-bezier(.3,1.5,.5,1)}.calm #toast{animation:none}@keyframes tpop{0%{transform:translate(-50%,26px) scale(.85);opacity:0}}#toast.show{display:flex}#toast button{background:none;color:var(--ink);border:0;box-shadow:none;flex:none;font:inherit;text-shadow:inherit;text-decoration:underline;text-underline-offset:3px;padding:0 6px;min-height:40px;min-width:0}
@@ -1021,10 +1021,26 @@ function timePick({title,val,live,def,ok,no,off}){
  <div class="tsky"><span class="tst">${I("star")}${I("sparkle")}${I("star")}</span><div id="tface"></div><b id="tpart"></b><div class="whls"><span class="tband"></span>${wh("h",24,T("Hour"))}<b class="tcol">:</b>${wh("m",60,T("Minutes"))}</div></div>
  <div class="tchips">${chips.map(([l,x])=>`<button type="button" data-a="tpset" data-id="${x}">${l}</button>`).join("")}</div><div class="tnos">${val&&no!==""?`<button type="button" class="bare tno" data-a="tpclear">${no||T("No time")}</button>`:""}${off?`<button type="button" class="bare tno" style="color:var(--no)" data-a="tpoff">${T("Take it off")}</button>`:""}</div></div>`;
  if(!$("#adlg").open)$("#adlg").showModal();$("#adlg").scrollTop=0;tpGo();
- document.querySelectorAll("#tpick .whl").forEach(w=>{w.addEventListener("scroll",()=>{if(!TP)return;TP[w.dataset.w]=wheelAt(w);tpDraw()},{passive:true});
+ document.querySelectorAll("#tpick .whl").forEach(w=>{w.addEventListener("scroll",()=>{if(!TP)return;if(!w.clientHeight)return;TP[w.dataset.w]=wheelAt(w);tpDraw();clearTimeout(w.idle);if(!w.held&&!w.run)w.idle=setTimeout(()=>w.isConnected&&wheelTo(w,w.scrollTop),140)},{passive:true});wheelDrag(w);
   w.addEventListener("keydown",e=>{const d={ArrowDown:1,ArrowUp:-1,PageDown:5,PageUp:-5}[e.key];if(!d)return;e.preventDefault();const k=w.dataset.w,c=w.children.length;TP[k]=(TP[k]+d+c)%c;tpGo()})})}
 const wheelAt=w=>{const c=w.children.length;return Math.min(c-1,Math.max(0,Math.round(w.scrollTop/(w.scrollHeight-w.clientHeight)*(c-1))))};
-function tpGo(){document.querySelectorAll("#tpick .whl").forEach(w=>{w.scrollTop=TP[w.dataset.w]/(w.children.length-1)*(w.scrollHeight-w.clientHeight)});tpDraw()}
+/* the wheel follows the finger; let go slowly and it stops at the next number, flick it hard and it runs to the other end */
+const wheelStep=w=>(w.scrollHeight-w.clientHeight)/(w.children.length-1),wheelStop=w=>{cancelAnimationFrame(w.run);w.run=0;clearTimeout(w.idle)};
+function wheelTo(w,y){
+ wheelStop(w);const st=wheelStep(w),max=w.scrollHeight-w.clientHeight,to=Math.round(Math.min(max,Math.max(0,y))/st)*st,from=w.scrollTop,d=to-from;w.to=to;
+ if(Math.abs(d)<1||calm()){w.scrollTop=to;return}
+ const ms=Math.min(650,160+Math.abs(d)*.35);let t0=0;const go=t=>{t0=t0||t;const p=Math.min(1,(t-t0)/ms);w.scrollTop=from+d*(1-(1-p)**3);w.run=p<1&&w.isConnected?requestAnimationFrame(go):0};w.run=requestAnimationFrame(go)}
+const wheelRest=()=>document.querySelectorAll("#tpick .whl").forEach(w=>{if(w.run){wheelStop(w);TP[w.dataset.w]=Math.round(w.to/wheelStep(w))}});
+const fling=v=>v*120+Math.sign(v)*v*v*420;
+function wheelDrag(w){
+ let id=null,y0=0,s0=0,moved=false,pts=[];
+ w.addEventListener("pointerdown",e=>{if(e.button)return;moved=!!w.run;wheelStop(w);id=e.pointerId;w.held=true;y0=e.clientY;s0=w.scrollTop;pts=[[e.timeStamp,e.clientY]];if(moved)w.setPointerCapture(id)});
+ w.addEventListener("pointermove",e=>{if(e.pointerId!==id)return;if(!moved&&Math.abs(e.clientY-y0)<5)return;if(!moved){moved=true;w.setPointerCapture(id)}
+  const z=w.getBoundingClientRect().height/w.offsetHeight||1;w.scrollTop=s0+(y0-e.clientY)/z;pts.push([e.timeStamp,e.clientY]);while(pts.length>2&&e.timeStamp-pts[0][0]>90)pts.shift()});
+ const end=e=>{if(e.pointerId!==id)return;id=null;w.held=false;if(!moved)return;setTimeout(()=>moved=false,60);const a=pts[0],b=pts.at(-1),v=b[0]>a[0]&&e.timeStamp-b[0]<60?(a[1]-b[1])/(b[0]-a[0]):0;wheelTo(w,w.scrollTop+fling(v))};
+ w.addEventListener("pointerup",end);w.addEventListener("pointercancel",end);
+ w.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true)}
+function tpGo(){document.querySelectorAll("#tpick .whl").forEach(w=>{wheelStop(w);w.scrollTop=TP[w.dataset.w]/(w.children.length-1)*(w.scrollHeight-w.clientHeight)});tpDraw()}
 function tpDraw(){if(!$("#tpick")||!TP)return;
  document.querySelectorAll("#tpick .whl").forEach(w=>{const v=TP[w.dataset.w],o=w.querySelector(".on");if(o!==w.children[v]){o?.classList.remove("on");w.children[v].classList.add("on")}w.setAttribute("aria-valuenow",v)});
  const p=partOf(TP.h);if(p===TP.part)return;TP.part=p;$("#tpick .tsky").dataset.p=p;$("#tpart").innerHTML=I("t"+p)+(p==="z"?T("Night"):p==="a"?T("Afternoon"):WHEN[p]);$("#tface").innerHTML=p==="z"?doseFace(false,"z"):mochi(p==="e"?1:2,1)}
@@ -1127,10 +1143,12 @@ const planS=m=>planText(m).replace(/ \([\d:, ]+\)/,"");
 const planText=m=>[schedText(m),mealText(m)].filter(Boolean).join(", ");
 const how=m=>`${m.dose||planText(m)?`<div class="how">${esc([m.dose,planS(m)].filter(Boolean).join(", "))}</div>`:""}${m.days?`<span class="tag days">${esc(forDays(m.days))}</span> `:""}`;
 const avg=(vs,r)=>{const a=vs.filter(v=>v.rating),n=Math.round(a.reduce((s,v)=>s+v.rating,0)/a.length*10)/10;return a.length>1&&n!==r?`<small class="avg">${T("On average: ")}${n.toLocaleString(LOC)}</small>`:""};
+/* the tab a doctor was opened from, and how far down it was: going back returns to the same place */
+let FROM="doctors",fromY=0,tabbed=false;
 function pageDoctor(d){
  const vs=visits(d.id),q=encodeURIComponent([d.address,d.area,d.city].filter(Boolean).join(", ")),tel=n=>`<a href="tel:${esc(n.replace(/[^\d+]/g,""))}">${esc(n)}</a>`,been=vs.filter(v=>!isNext(v)),cost=been.reduce((s,v)=>s+(+v.cost||0),0);
  const kv=[d.phone&&["phone",tel(d.phone)+(d.phone2?T(" or ")+tel(d.phone2):"")],(d.address||d.city)&&["map",`<a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${[d.address,[d.area,d.city].filter(Boolean).join(", ")].filter(Boolean).map(x=>`<span class="ln1">${esc(x)}</span>`).join("")}</a>`],d.hours&&["clock",esc(d.hours)],d.email&&["mail",`<a href="mailto:${esc(d.email)}">${esc(d.email)}</a>`],d.from&&["chat",T("Recommended by: ")+esc(d.from)]].filter(Boolean);
- return`<div class="row sp"><a class="btn bare" href="#doctors">${I("back")}${T("Doctors")}</a><button class="bare" data-a="editdoc" data-id="${d.id}">${I("pen")}${T("Edit")}</button></div>
+ return`<div class="row sp"><a class="btn bare" href="#${FROM}">${I("back")}${(TABS.find(t=>t[0]===FROM)||TABS[0])[2]}</a><button class="bare" data-a="editdoc" data-id="${d.id}">${I("pen")}${T("Edit")}</button></div>
  <section class="dh" style="--bgc:var(--p${hue(d)})">${face(d,1)}<div class="gro"><h1>${esc(d.name)}</h1><p>${esc(d.spec)}</p>${stars(d.rating,1)||`<button class="bare" data-a="drate" data-id="${d.id}">${T("Add stars")}</button>`}${avg(vs,d.rating)}${comfy(vs)}<div class="dtags">${tag(AGAIN,d.again)}${dbts(d,1)}</div></div>${mini("drate",d.id,T("Edit my rating"))}</section>
  ${d.phone||d.address||d.city?`<div class="quick">${d.phone?`<a class="btn" href="tel:${esc(d.phone.replace(/[^\d+]/g,""))}">${I("phone")}${T("Call")}</a>`:""}${d.address||d.city?`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${I("map")}${T("Map")}</a>`:""}</div>`:""}
  <div class="cols2"><div><section class="sec"><h2>${T("Why I went")}</h2><textarea class="ln" data-dk="why" data-id="${d.id}" aria-label="${T("Why I went")}" placeholder="${T("E.g. stomach pain, yearly check-up")}">${esc(d.why)}</textarea></section>
@@ -1214,6 +1232,8 @@ const touch_=()=>{F.dirty=true;foldDraw();setDraft({kind:F.kind,o:F.o,isNew:F.is
 /* 1.200 and 1,200 are twelve hundred; 1.200,50 and 50,5 have cents */
 const money=x=>{let s=String(x).replace(/[€\s]/g,"");if(/^\d{1,3}([.,]\d{3})+$/.test(s))return s.replace(/[.,]/g,"");const i=Math.max(s.lastIndexOf("."),s.lastIndexOf(","));return i<0?s:/^\d{1,3}([.,]\d{3})+$/.test(s.slice(0,i))||/^\d+$/.test(s.slice(0,i))?s.slice(0,i).replace(/[.,]/g,"")+"."+s.slice(i+1):s};
 async function saveForm(){
+ const f=F;if(f.busy)return;f.busy=1;try{await saveIt()}finally{f.busy=0}}
+async function saveIt(){
  const o=F.o,err=m=>{$("#ferr").textContent=m};o.kind=F.kind;for(const k in o)if(typeof o[k]==="string")o[k]=o[k].trim();
  if(F.kind==="doctor"&&!o.name){err(T("Enter the doctor's name."));$("#f-name").focus();return}
  if(F.part==="med"&&!o.meds[F.mi]?.name.trim()){err(T("Enter the medicine's name."));$(`#m-${F.mi}-name`).focus();return}
@@ -1230,11 +1250,12 @@ async function saveForm(){
  try{await(first?put(plain,first):put(plain))}catch(e){err(T("Not saved: ")+(e.message||e));return}
  if(first)S.v.push(first);
  const a=F.kind==="visit"?recs(o):S.d,i=a.findIndex(x=>x.id===o.id);i<0?a.push(plain):a[i]=plain;S.y.sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));labSort();if(cur?.files&&plain.files){const k=new Set(plain.files.map(f=>f.id)),x=cur.files.filter(f=>!k.has(f.id));if(x.length)fKill(x).catch(fail)}
- setDraft(null);F.dirty=false;$("#dlg").close();const to=F.part==="start"||/^(me|sym|lab)$/.test(o.doctorId)?route():"d-"+(o.doctorId||o.id);toast(T("Got it!"));if(route()!==to)location.hash=to;else render();burst(innerWidth/2,innerHeight/2,12);navigator.storage?.persist?.().catch(()=>{})}
-async function removeForm(){const o=F.o,gone=F.kind==="visit"?[recs(o).find(v=>v.id===o.id)]:[doc(o.id),...S.v.filter(v=>v.doctorId===o.id)];
+ setDraft(null);F.dirty=false;$("#dlg").close();const inCal=route()==="visits"&&F.kind==="visit"&&F.part!=="start"&&src(o);if(inCal&&Q.vv==="cal"){Q.day=o.date;Q.month=o.date.slice(0,7)}const to=inCal||F.part==="start"||/^(me|sym|lab)$/.test(o.doctorId)?route():"d-"+(o.doctorId||o.id);toast(T("Got it!"));if(route()!==to)location.hash=to;else render();burst(innerWidth/2,innerHeight/2,12);navigator.storage?.persist?.().catch(()=>{})}
+async function removeForm(){const f=F;if(f.busy)return;f.busy=1;try{await removeIt()}finally{f.busy=0}}
+async function removeIt(){const o=F.o,gone=F.kind==="visit"?[recs(o).find(v=>v.id===o.id)]:[doc(o.id),...S.v.filter(v=>v.doctorId===o.id)];
  try{await del(gone.map(x=>x.id))}catch(e){fail(e);return}
- const ids=new Set(gone.map(x=>x.id));S.d=S.d.filter(x=>!ids.has(x.id));S.v=S.v.filter(x=>!ids.has(x.id));S.y=S.y.filter(x=>!ids.has(x.id));S.l=S.l.filter(x=>!ids.has(x.id));const fs=gone.flatMap(x=>x.files||[]);if(fs.length)fKill(fs).catch(fail);setDraft(null);F.dirty=false;$("#dlg").close();if(F.kind==="doctor")location.hash="doctors";render();
- toast(T("Deleted"),T("Undo"),async()=>{try{await put(...gone);await load();render()}catch(e){fail(e)}})}
+ const ids=new Set(gone.map(x=>x.id));S.d=S.d.filter(x=>!ids.has(x.id));S.v=S.v.filter(x=>!ids.has(x.id));S.y=S.y.filter(x=>!ids.has(x.id));S.l=S.l.filter(x=>!ids.has(x.id));const fs=gone.flatMap(x=>x.files||[]);if(fs.length)fKill(fs).catch(fail);setDraft(null);const dead=getDrafts().filter(d=>ids.has(d.o.id)||ids.has(d.o.doctorId));dead.forEach(d=>dropDraft(d.key));F.dirty=false;$("#dlg").close();if(F.kind==="doctor")location.hash="doctors";render();
+ toast(T("Deleted"),T("Undo"),async()=>{try{await put(...gone);await load();if(dead.length)saveDrafts([...getDrafts(),...dead]);render()}catch(e){fail(e)}})}
 /* phones slide the keyboard over the page without telling the layout, so the windows are fitted to what is still visible */
 const vv=window.visualViewport;let kbH=0;
 function kbFit(){const r=document.documentElement,H=r.clientHeight,on=vv.scale<1.05&&H-vv.height>120,h=on?Math.round(vv.height):0,t=Math.max(0,Math.round(vv.offsetTop));
@@ -1321,7 +1342,7 @@ const A={
  doubt:k=>{F.o.doubt=F.o.doubt===k?"":k;touch_();drawRate();$(`#doubt [data-id="${k}"]`).focus()},
  rate:n=>{F.o.rating=F.o.rating===+n?0:+n;touch_();drawRate();$(`#rate [data-id="${n}"]`).focus()},
  food:x=>{const[i,k]=x.split(":"),m=F.o.meds[+i],c=foodNow(m);m.meal=m.meal===k?"":k;m.mealMin=/[ba]/.test(m.meal)&&c.min?String(c.min):"";touch_();foodDraw(+i,x)},foodmin:x=>{const[i,n]=x.split(":"),m=F.o.meds[+i],c=foodNow(m);m.meal=c.k;m.mealMin=c.min===+n?"":n;touch_();foodDraw(+i,x)},
- took:x=>tick(x),meal:x=>tick(x,1),untook:x=>{$("#adlg").close();took(x)},unmeal:x=>{$("#adlg").close();meal(x)},tchange:tset,tset,tform,tpto:x=>{const[k,i]=x.split(":");TP[k]=+i;tpGo()},tpset:x=>{TP.h=Math.floor(x/60);TP.m=x%60;tpGo()},tpok:()=>tpEnd(pad(TP.h)+":"+pad(TP.m)),tpclear:()=>tpEnd(""),tpoff:()=>{const f=TP.off;TP=null;$("#adlg").close();f()},hour:hourPick,every:everySet,evat:evAt,when:x=>{const[i,k]=x.split(":"),m=F.o.meds[+i];if(+m.every){m.every="";m.when="-"}const l=slots(m).filter(s=>WHEN[s]);m.when=Object.keys(WHEN).filter(s=>s===k?!l.includes(s):l.includes(s)).join("")||"-";touch_();foodDraw(+i);$("#w-"+i).innerHTML=whenRow(m,i);stDraw(i);$(`#w-${i} [data-id="${x}"]`).focus()},
+ took:x=>tick(x),meal:x=>tick(x,1),untook:x=>{$("#adlg").close();took(x)},unmeal:x=>{$("#adlg").close();meal(x)},tchange:tset,tset,tform,tpto:x=>{const[k,i]=x.split(":");TP[k]=+i;tpGo()},tpset:x=>{TP.h=Math.floor(x/60);TP.m=x%60;tpGo()},tpok:()=>wheelRest()||tpEnd(pad(TP.h)+":"+pad(TP.m)),tpclear:()=>tpEnd(""),tpoff:()=>{const f=TP.off;TP=null;$("#adlg").close();f()},hour:hourPick,every:everySet,evat:evAt,when:x=>{const[i,k]=x.split(":"),m=F.o.meds[+i];if(+m.every){m.every="";m.when="-"}const l=slots(m).filter(s=>WHEN[s]);m.when=Object.keys(WHEN).filter(s=>s===k?!l.includes(s):l.includes(s)).join("")||"-";touch_();foodDraw(+i);$("#w-"+i).innerHTML=whenRow(m,i);stDraw(i);$(`#w-${i} [data-id="${x}"]`).focus()},
  vstart:id=>form("visit",{...newVisit(),...S.v.find(v=>v.id===id)},false,"start"),
  stday:x=>{const[i,k]=x.split(":");stSet(i,k);stDraw(i,1);$(`#sc-${i} [data-id="${x}"]`).focus()},stfirst:x=>{const[i,k]=x.split(":");stMeds(i).forEach(m=>m.first=k);touch_();stDraw(i);$(`#s1-${i} [data-id="${x}"]`).focus()},
  addmed:()=>{F.o.meds.push(medLike(F.o));touch_();drawMeds();$(`#m-${F.o.meds.length-1}-name`).focus()},delmed:async i=>{if(F.part==="med"){const v=S.v.find(v=>v.id===F.o.id),old=v&&structuredClone(v);setDraft(null);F.dirty=false;$("#dlg").close();if(old&&v.doctorId==="me"&&v.meds.length===1){try{await del([v.id]);S.v=S.v.filter(x=>x!==v);render();toast(T("Medicine removed"),T("Undo"),async()=>{try{await put(old);await load();render()}catch(e){fail(e)}})}catch(e){fail(e)}return}if(old&&old.meds[+i]){v.meds.splice(+i,1);const back=async()=>{Object.assign(v,old);await put(v);render()};try{await put(v);render();toast(T("Medicine removed"),T("Undo"),()=>back().catch(fail))}catch(e){fail(e)}}return}F.o.meds.splice(+i,1);touch_();drawMeds()},
@@ -1344,10 +1365,12 @@ let pt;document.addEventListener("input",e=>{const t=e.target,k=t.dataset.k;
  if(t.id==="q"){Q.q=t.value;listDoctors()}else if(t.id==="mq"){Q.mq=t.value;listMeds()}
  else if(t.id==="pname"){S.p[t.id.slice(1)]=t.value;clearTimeout(pt);pt=setTimeout(()=>{pt=0;savePrefs()},300)}});
 addEventListener("pagehide",()=>{if(!idb)return;saveNote();if(pt){clearTimeout(pt);pt=0;savePrefs()}});
-/* the calendar opens at the current month each time, except on the way back from a doctor who was opened from it */
-const calNow=()=>{Q.month=Q.day=""};let calDoc=false;
-$("#nav").addEventListener("click",e=>{if(e.target.closest('[data-t="visits"]')){calDoc=false;if(location.hash==="#visits"){calNow();render();scrollTo(0,0)}}});
-addEventListener("hashchange",e=>{const from=new URL(e.oldURL).hash,to=location.hash;if(to==="#visits"&&!(calDoc&&/^#d-/.test(from)))calNow();calDoc=from==="#visits"&&/^#d-/.test(to);for(const d of document.querySelectorAll("dialog[open]"))d.close();render();scrollTo(0,0)});
+/* a tab opens fresh each time (current month, no old search), except on the way back from a doctor who was opened from it */
+const calNow=()=>{Q.month=Q.day=""},fresh=()=>{calNow();Q.q=Q.mq=""};
+$("#nav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;if(route()===a.dataset.t){fresh();render();scrollTo(0,0)}else tabbed=true});
+addEventListener("hashchange",e=>{const from=new URL(e.oldURL).hash.slice(1)||"doctors",to=route(),isD=x=>/^d-/.test(x),back=isD(from)&&to===FROM&&!tabbed;tabbed=false;
+ if(isD(to)&&!isD(from)){FROM=TABS.some(t=>t[0]===from)?from:"doctors";fromY=scrollY}else if(!back&&!isD(to))fresh();
+ for(const d of document.querySelectorAll("dialog[open]"))d.close();render();scrollTo(0,back?fromY:0)});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&idb)saveNote();if(!document.hidden&&idb&&!document.querySelector("dialog[open]")&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){calNow();load().then(render)}});
 
 /* ---------- one line: a short text that would need a second line gets a little smaller instead; never too small to read ---------- */
