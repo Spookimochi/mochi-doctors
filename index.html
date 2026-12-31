@@ -1018,7 +1018,7 @@ const mealOn=(k,s,l)=>{if(!MEAL[s])return false;if(mealOf(k,s)||s==="e"&&l.some(
 /* the closest dose before the meal and the closest one after it, up to four hours away */
 function mealRel(k,s){
  const t=mealAt(k,s);if(!t)return mealOf(k,s)?T("Add its time"):T("Tap when you eat");
- const l=doses(k).filter(x=>x.on&&x.at).map(x=>({n:x.m.name,d:(d=>Math.abs(d)<=30&&foodRule(x.m,x.s)?.k==="w"?0:d)(late_(x.at,partS(x.s))-late_(t,s))})).filter(x=>Math.abs(x.d)<=240),b=l.filter(x=>x.d<0).sort((a,b)=>b.d-a.d),a=l.filter(x=>x.d>=0).sort((a,b)=>a.d-b.d),say=(g,w)=>g.length?[g.filter(x=>x.d===g[0].d).map(x=>x.n).join(", ")+" "+(g[0].d?span(Math.abs(g[0].d))+w:T("together with it"))]:[];
+ const l=doses(k).filter(x=>x.on&&x.at).map(x=>({n:x.m.name,d:(d=>Math.abs(d)<=30&&foodRule(x.m,x.s)?.k==="w"?0:d)(late_(x.at,partS(x.s))-late_(t,s))})).filter(x=>Math.abs(x.d)<=240),b=l.filter(x=>x.d<0).sort((a,b)=>b.d-a.d),a=l.filter(x=>x.d>=0).sort((a,b)=>a.d-b.d),say=(g,w)=>g.length?[[...new Set(g.filter(x=>x.d===g[0].d).map(x=>x.n))].join(", ")+" "+(g[0].d?span(Math.abs(g[0].d))+w:T("together with it"))]:[];
  /* a medicine that waits for this meal is named with its hour */
  const all=doses(k),wait=all.filter(x=>!x.on&&!isH(x.s)&&mealKey(partS(x.s),all)===s).map(x=>({x,w:doseDue(k,x)})).filter(y=>foodRule(y.x.m,y.x.s)?.k==="a"&&/\d\d:\d\d$/.test(y.w?.t||"")).map(y=>y.x.m.name+" "+y.w.t.toLowerCase()).slice(0,1);
  return[...say(b,T(" before")),...(wait.length?wait:say(a,T(" after")))].join(" · ")}
@@ -1137,11 +1137,11 @@ function tick(x,eat){
  $("#adlg").innerHTML=`<div class="dlg" id="untick"><div class="um">${mochi(1,1)}</div><h1 id="at">${T("Take the tick off?")}</h1><p><b>${esc(eat?MEAL[id][0]:m.name)}</b><br>${T("The time you noted will be lost: ")}<b>${t}</b></p><button type="button" class="pri" data-a="aclose">${T("Keep it")}</button><button type="button" data-a="tchange" data-id="${id_}">${T("Change the time")}</button><button type="button" class="bare" style="color:var(--no)" data-a="${eat?"unmeal":"untook"}" data-id="${x}">${T("Take it off")}</button></div>`;
  $("#adlg").showModal();$("#untick .pri").focus()}
 /* the angry words stand above the part of the day the medicine is in, with nothing behind them */
-function eatFirst(b){layer();const q=b.closest(".slot").getBoundingClientRect(),y=Math.max(34,q.top-9),still=calm();
+function eatFirst(b){layer();fitAll();const q=b.closest(".slot").getBoundingClientRect(),y=Math.max(34,q.top-9),still=calm();
  const s=fly(`<span class="bravo eat">${[...(b.closest(".drow").dataset.say||T("YOU SHOULD HAVE EATEN FIRST!"))].map((c,i)=>`<i style="animation-delay:${still?0:i*38}ms">${c}</i>`).join("")}</span>`,q.width,q.left+q.width/2,y,[{opacity:1},{opacity:1,offset:.9},{opacity:0}],4200);if(s){s.style.height="26px";s.style.top=y-13+"px"}}
-/* a taken medicine gets its own little party: the row jumps, hearts and stars come out of it and a word pops up */
-function bravo(b){const w=b?.closest(".drow");if(!w)return;w.classList.add("yum");if(calm())return;const q=w.getBoundingClientRect(),x=q.right-85,y=q.top+q.height/2;burst(q.left+28,y,9,"heart");burst(q.right-40,y,6,"star");
- const s=fly(`<span class="bravo">${[...T("Well done!")].map((c,i)=>`<i style="--c:${["#ff6fa8","#a77bf3","#3fa9f0","#2fb882","#f59a2e"][i%5]};animation-delay:${i*85}ms">${c}</i>`).join("")}</span>`,110,x,y,[{transform:"translateY(-38px)",opacity:1},{transform:"translateY(-38px)",opacity:1,offset:.8},{transform:"translateY(-58px)",opacity:0}],2000);if(s){s.style.height="22px";s.style.top=y-8+"px"}}
+/* a taken medicine gets its own little party: the row jumps, hearts and stars come out of it and a word pops up above the part of the day, as high as the angry words */
+function bravo(b){const w=b?.closest(".drow");if(!w)return;w.classList.add("yum");if(calm())return;fitAll();const q=w.getBoundingClientRect(),x=q.right-85,y=q.top+q.height/2;burst(q.left+28,y,9,"heart");burst(q.right-40,y,6,"star");
+ const s=fly(`<span class="bravo">${[...T("Well done!")].map((c,i)=>`<i style="--c:${["#ff6fa8","#a77bf3","#3fa9f0","#2fb882","#f59a2e"][i%5]};animation-delay:${i*85}ms">${c}</i>`).join("")}</span>`,110,x,y,[{transform:"none",opacity:1},{transform:"none",opacity:1,offset:.8},{transform:"translateY(-20px)",opacity:0}],2000);if(s){s.style.height="22px";s.style.top=Math.max(34,(w.closest(".slot")||w).getBoundingClientRect().top-9)-11+"px"}}
 async function took(x){
  const[k,id,i,s]=x.split("|"),v=S.v.find(v=>v.id===id),m=v?.meds[+i];if(!m||k>day())return;
  const old=m.took?.[k]||"",now=old.includes(s)?old.replace(s,""):old+s;m.tid=m.tid||uid();m.took={...m.took};if(now)m.took[k]=now;else delete m.took[k];
