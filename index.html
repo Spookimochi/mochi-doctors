@@ -1344,8 +1344,11 @@ let pt;document.addEventListener("input",e=>{const t=e.target,k=t.dataset.k;
  if(t.id==="q"){Q.q=t.value;listDoctors()}else if(t.id==="mq"){Q.mq=t.value;listMeds()}
  else if(t.id==="pname"){S.p[t.id.slice(1)]=t.value;clearTimeout(pt);pt=setTimeout(()=>{pt=0;savePrefs()},300)}});
 addEventListener("pagehide",()=>{if(!idb)return;saveNote();if(pt){clearTimeout(pt);pt=0;savePrefs()}});
-addEventListener("hashchange",()=>{for(const d of document.querySelectorAll("dialog[open]"))d.close();render();scrollTo(0,0)});
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&idb)saveNote();if(!document.hidden&&idb&&!document.querySelector("dialog[open]")&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))load().then(render)});
+/* the calendar opens at the current month each time, except on the way back from a doctor who was opened from it */
+const calNow=()=>{Q.month=Q.day=""};let calDoc=false;
+$("#nav").addEventListener("click",e=>{if(e.target.closest('[data-t="visits"]')){calDoc=false;if(location.hash==="#visits"){calNow();render();scrollTo(0,0)}}});
+addEventListener("hashchange",e=>{const from=new URL(e.oldURL).hash,to=location.hash;if(to==="#visits"&&!(calDoc&&/^#d-/.test(from)))calNow();calDoc=from==="#visits"&&/^#d-/.test(to);for(const d of document.querySelectorAll("dialog[open]"))d.close();render();scrollTo(0,0)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&idb)saveNote();if(!document.hidden&&idb&&!document.querySelector("dialog[open]")&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){calNow();load().then(render)}});
 
 /* ---------- one line: a short text that would need a second line gets a little smaller instead; never too small to read ---------- */
 const fitNo="textarea,style,script,option,datalist,.sky,#fx,#toast,.whl,.sum .gro>span,.s-diag .gro>b",over=n=>{const r=document.createRange();r.selectNodeContents(n);let c=0,y=-99;for(const b of r.getClientRects())if(b.width>1&&Math.abs(b.top-y)>4){c++;y=b.top}return c>1};
